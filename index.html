@@ -1,1 +1,263 @@
-hello world @!!!!!
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lenscript Studio — Local-First Photography Tools, WebGL2 LUT Darkroom &amp; Open Camera Datasets</title>
+  <meta name="description" content="Official GitHub Pages index for Lenscript (光子方程): free zero-upload browser photography calculators, ToneDeck 2.0 WebGL2 3D LUT darkroom, FocaFrame WASM EXIF photo frames, and CC-BY-4.0 camera datasets.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://zhousodo.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lenscript Studio — Local-First Photography Tools &amp; Open Datasets">
+  <meta property="og:description" content="Free zero-upload browser photography tools, ToneDeck 2.0 WebGL2 film darkroom, FocaFrame Rust/WASM EXIF borders, and CC-BY-4.0 camera protocol &amp; EXIF datasets.">
+  <meta property="og:url" content="https://zhousodo.github.io/">
+  <meta property="og:image" content="https://lenscript.cn/logo-512.png">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --border: #272c36;
+      --text: #eceff4;
+      --muted: #9aa4b2;
+      --accent: #e5a93b;
+      --accent-soft: #f3c96b;
+      --max: 960px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-soft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header, main, footer { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 44px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 16px; max-width: 72ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #111318;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-soft); text-decoration: none; }
+    section { padding: 30px 0; border-bottom: 1px solid var(--border); }
+    h2 { margin: 0 0 16px; font-size: 20px; letter-spacing: -0.01em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; }
+    ul.clean { margin: 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 8px; font-size: 14.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    footer { padding: 28px 20px 48px; color: var(--muted); font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Lenscript Studio — Local-First Photography Tools & Open Datasets",
+    "url": "https://zhousodo.github.io/",
+    "description": "Developer portal indexing Lenscript local-first browser photography tools, ToneDeck 2.0 WebGL2 3D LUT studio, FocaFrame WASM EXIF photo frames, mobile apps, and CC-BY-4.0 datasets.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Lenscript",
+      "alternateName": "光子方程",
+      "url": "https://lenscript.cn/en/",
+      "logo": "https://lenscript.cn/logo-512.png",
+      "email": "donaldkuke@gmail.com",
+      "sameAs": [
+        "https://lenscript.cn/en/",
+        "https://tonedeck.lenscript.cn/",
+        "https://mark.lenscript.cn/en/",
+        "https://github.com/zhousodo",
+        "https://github.com/zhousodo/MarkLenscript",
+        "https://apps.apple.com/developer/id6829580332"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Lenscript (光子方程) · Independent Developer Team</div>
+    <h1>Local-First Photography Tools &amp; Open Datasets</h1>
+    <p class="lead">
+      Browser-native WebGL2 &amp; Rust/WebAssembly photography utilities, one-time buyout mobile apps, and open CC-BY-4.0 camera engineering datasets — built for zero cloud uploads and zero mandatory subscriptions.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://lenscript.cn/en/">Lenscript Official Hub</a>
+      <a class="btn" href="https://tonedeck.lenscript.cn/">ToneDeck 2.0 Film LUT Studio</a>
+      <a class="btn" href="https://mark.lenscript.cn/en/">FocaFrame EXIF Borders</a>
+      <a class="btn" href="https://lenscript.cn/en/lab/">Free Photography Lab</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Flagship Browser Studios (Zero Upload, No Login)</h2>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="https://tonedeck.lenscript.cn/">ToneDeck 2.0 — WebGL2 Film Darkroom &amp; 3D LUT Studio</a></h3>
+          <p>60fps GPU-local film emulation supporting 45 camera Log color spaces (ACES 1.3 + MIT AgX), 66 measured 33³ LUTs, live scopes, and 21 export formats (.cube, .xmp, .dng, .drfx, .dctl, .NP3). Free local preview; optional one-time buyout ($9 / $49).</p>
+          <div class="links">
+            <a href="https://tonedeck.lenscript.cn/tools/sony-slog3-converter">Sony S-Log3 Converter</a>
+            <a href="https://tonedeck.lenscript.cn/tools/dji-dlog-m-converter">DJI D-Log M Converter</a>
+            <a href="https://tonedeck.lenscript.cn/tools/cube-to-lightroom-xmp-dng">.CUBE to Lightroom XMP/DNG</a>
+            <a href="https://tonedeck.lenscript.cn/compare/best-film-emulation-tools-2026">8-Tool Film Emulation Comparison</a>
+            <a href="https://tonedeck.lenscript.cn/pricing">One-Time Pricing</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://mark.lenscript.cn/en/">FocaFrame — Rust/WASM EXIF Photo Border Studio</a></h3>
+          <p>Free browser WebAssembly studio for 55 gallery &amp; film EXIF photo borders across 29 camera brands, preserving Display P3/Adobe RGB ICC profiles while forcibly stripping GPS coordinates and hidden IFD1 thumbnails on export.</p>
+          <div class="links">
+            <a href="https://mark.lenscript.cn/en/">Launch Web Studio</a>
+            <a href="https://mark.lenscript.cn/en/compare/">EXIF Frame Comparison</a>
+            <a href="https://lenscript.cn/en/products/mark/">Product Guide</a>
+            <a href="https://github.com/zhousodo/MarkLenscript">Showcase Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://lenscript.cn/en/products/solpin/sun/">SolPin Web — NOAA Sun, Moon &amp; Milky Way Planner</a></h3>
+          <p>Client-side NOAA solar azimuth, golden/blue hour windows, Jean Meeus lunar phase illumination, and 12-month Sagittarius A* Milky Way Core visibility across custom coordinates or 133 global photo spots.</p>
+          <div class="links">
+            <a href="https://lenscript.cn/en/products/solpin/sun/">Open Sun Planner</a>
+            <a href="https://lenscript.cn/en/products/solpin/">SolPin Overview</a>
+            <a href="https://lenscript.cn/en/compare/best-sun-planner-apps/">Sun Planner Comparison</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Free Browser Photography Lab (100% Client-Side)</h2>
+      <ul class="clean">
+        <li><a href="https://lenscript.cn/en/lab/"><strong>Lenscript Photography Lab Hub</strong></a> — Complete index of zero-upload calculators and open optical tools.</li>
+        <li><a href="https://lenscript.cn/en/lab/shutter-count/"><strong>Browser Shutter Count Checker</strong></a> — Locally decodes Sony ARW (Tag 0x9050), Nikon NEF (Tag 0x00A7), Fujifilm RAF (Tag 0x1438), and Pentax PEF (Tag 0x005D) without uploading files. (<a href="https://lenscript.cn/en/compare/best-shutter-count-checkers/">Shutter Checker Comparison</a>)</li>
+        <li><a href="https://lenscript.cn/en/lab/exif/"><strong>EXIF, XMP &amp; GPS Privacy Inspector</strong></a> — Inspect shooting metadata and selectively strip GPS tags directly in browser memory. (<a href="https://lenscript.cn/en/compare/best-exif-border-apps/">EXIF Border App Comparison</a>)</li>
+        <li><a href="https://lenscript.cn/en/lab/crop-factor/"><strong>Sensor Crop Factor &amp; Equivalent Focal Length Calculator</strong></a> — Field of view and full-frame equivalence across Medium Format, Full Frame, APS-C, Micro Four Thirds, and 1-inch sensors.</li>
+        <li><a href="https://lenscript.cn/en/lab/dof/"><strong>Depth of Field, Hyperfocal &amp; Diffraction Calculator</strong></a> — Exact DoF bounds and 550nm Airy disk diffraction limits.</li>
+        <li><a href="https://lenscript.cn/en/lab/astro-shutter/"><strong>Astrophotography NPF vs. 500-Rule Calculator</strong></a> — Pixel-pitch shutter limits for pinpoint stars on high-megapixel bodies.</li>
+        <li><a href="https://lenscript.cn/en/lab/exposure/"><strong>Exposure &amp; ND Filter Reciprocity Calculator</strong></a> — Multi-stop ND filter shutter timing and handheld speed reference.</li>
+        <li><a href="https://lenscript.cn/en/lab/storage-calc/"><strong>RAW &amp; 4K/8K Memory Card Storage Calculator</strong></a> — Capacity planning for high-bitrate cinema and stills shoots.</li>
+        <li><a href="https://lenscript.cn/en/tools/recipe-lab/"><strong>Sony PlayMemories Recipe Lab (CN Localization)</strong></a> — 77 in-camera film color recipes for supported Sony PlayMemories bodies (<a href="https://lenscript.cn/tools/recipe-lab/">中文页</a>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Open CC-BY-4.0 Engineering Datasets</h2>
+      <ul class="clean">
+        <li><a href="https://lenscript.cn/en/lab/camera-protocols-2026/"><strong>2026 Camera Wireless &amp; USB Protocol Study (166 Bodies)</strong></a> — Statistical breakdown across Sony, Canon, Nikon, Fujifilm &amp; Ricoh GR, including 5 GHz vs 2.4 GHz support and EU RED SSH/Secure BLE changes (1/166 Sony α7C II hardware E0 logged; 165 protocol-profiled). Raw JSON: <a href="https://lenscript.cn/data/camera-protocols-2026.json">camera-protocols-2026.json</a> · <a href="https://lenscript.cn/en/compare/best-camera-tethering-apps/">Tethering App Comparison</a></li>
+        <li><a href="https://lenscript.cn/en/lab/exif-matrix/"><strong>Reproducible exiftool 12.76 EXIF Survival Matrix</strong></a> — 9 sharing/export workflow tests plus selective GPS/IFD1 stripping commands. Raw JSON: <a href="https://lenscript.cn/data/exif-survival-matrix.json">exif-survival-matrix.json</a></li>
+        <li><a href="https://lenscript.cn/data/sensor-coc-reference.json"><strong>10-Format Sensor Circle of Confusion &amp; Diffraction Dataset</strong></a> — Open JSON reference backing the DoF &amp; Crop Factor calculators.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lenscript Mobile Photography Suite</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>Focus</th>
+            <th>Official Product Page</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Zlens</strong></td>
+            <td>Multi-brand camera wireless remote, live view LUT monitor &amp; RAW hub (166 camera profiles; Sony α7C II E0 hardware-verified)</td>
+            <td><a href="https://lenscript.cn/en/products/zlens/">English</a> · <a href="https://lenscript.cn/ja/products/zlens/">日本語</a></td>
+          </tr>
+          <tr>
+            <td><strong>Zimuth</strong></td>
+            <td>Independent Wi-Fi, USB-C &amp; UVC cinema field monitor for Nikon Z cameras (hardware-verified on Nikon ZR, Z9 &amp; Z5II)</td>
+            <td><a href="https://lenscript.cn/en/products/zimuth/">lenscript.cn/en/products/zimuth/</a></td>
+          </tr>
+          <tr>
+            <td><strong>Zpocket</strong></td>
+            <td>Independent wireless monitor, gimbal control, teleprompter &amp; LUT studio for handheld pocket gimbals</td>
+            <td><a href="https://lenscript.cn/en/products/zpocket/">lenscript.cn/en/products/zpocket/</a></td>
+          </tr>
+          <tr>
+            <td><strong>FocaFrame</strong></td>
+            <td>55 EXIF gallery &amp; film borders with native HEIC support, batch export &amp; mandatory GPS strip</td>
+            <td><a href="https://mark.lenscript.cn/en/">mark.lenscript.cn/en/</a> · <a href="https://lenscript.cn/en/products/mark/">Product Page</a></td>
+          </tr>
+          <tr>
+            <td><strong>KataPose</strong></td>
+            <td>108 illustrated portrait poses across 34 scenes with live AR viewfinder outlines &amp; offline voice cues</td>
+            <td><a href="https://lenscript.cn/en/products/katapose/">lenscript.cn/en/products/katapose/</a></td>
+          </tr>
+          <tr>
+            <td><strong>PopWalk (Buji)</strong></td>
+            <td>Offline 3D miniature street photo-walk journal &amp; 60fps reels from camera roll EXIF</td>
+            <td><a href="https://lenscript.cn/en/products/buji/">lenscript.cn/en/products/buji/</a></td>
+          </tr>
+          <tr>
+            <td><strong>PinWake</strong></td>
+            <td>Local-first saved-place map (30+ link parsers + batch screenshot OCR) &amp; 200m walking proximity alerts</td>
+            <td><a href="https://lenscript.cn/en/products/pinwake/">lenscript.cn/en/products/pinwake/</a></td>
+          </tr>
+          <tr>
+            <td><strong>SolPin</strong></td>
+            <td>NOAA solar/lunar/Milky Way light planner &amp; 133 global photo spots (Web live; iOS pending App Store review)</td>
+            <td><a href="https://lenscript.cn/en/products/solpin/">lenscript.cn/en/products/solpin/</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        Storefront disclosure: 7 active iOS apps (Zlens, FocaFrame, KataPose, PinWake, Zimuth, PopWalk, Zpocket) are distributed on global Apple App Store storefronts outside Mainland China (CHN); SolPin remains pending App Store review while its browser planner is live. All camera companion tools are independent third-party utilities not affiliated with or endorsed by any camera manufacturer.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Maintained by <strong>Lenscript (光子方程)</strong> ·
+      <a href="https://lenscript.cn/en/">lenscript.cn/en/</a> ·
+      <a href="https://github.com/zhousodo">github.com/zhousodo</a> ·
+      <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a>
+    </p>
+  </footer>
+</body>
+</html>
