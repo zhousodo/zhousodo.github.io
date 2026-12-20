@@ -221,6 +221,10 @@
       opacity: 1;
     }
 
+    .nav__links .show-sm {
+      display: none;
+    }
+
     .themebtn {
       appearance: none;
       background: transparent;
@@ -688,13 +692,23 @@
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 780px) {
       .nav__links .hide-sm {
         display: none;
       }
-      .nav__links {
-        gap: 14px;
+      .nav__links .show-sm {
+        display: inline;
       }
+      .brand__en {
+        display: none;
+      }
+      .nav__links {
+        gap: 12px;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (max-width: 640px) {
       .field-row,
       .lab-columns {
         grid-template-columns: 1fr;
@@ -751,8 +765,10 @@
         <span class="brand__en">LENSCRIPT</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="https://cameraworkflow.com/">cameraworkflow.com</a>
-        <a href="https://lenscript.cn/">lenscript.cn</a>
+        <a class="hide-sm" href="https://cameraworkflow.com/">cameraworkflow.com</a>
+        <a class="hide-sm" href="https://lenscript.cn/">lenscript.cn</a>
+        <a class="show-sm" href="https://cameraworkflow.com/">Global (.com)</a>
+        <a class="show-sm" href="https://lenscript.cn/">中文 (.cn)</a>
         <a class="hide-sm" href="#workflow">Workflow</a>
         <a class="hide-sm" href="#lab">18+ Lab</a>
         <a class="hide-sm" href="#research">Open Data</a>
