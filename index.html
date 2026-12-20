@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lenscript Studio — Local-First Photography Tools, WebGL2 LUT Darkroom &amp; Open Camera Datasets</title>
-  <meta name="description" content="Official GitHub Pages index for Lenscript (光子方程): free zero-upload browser photography calculators, ToneDeck 2.0 WebGL2 3D LUT darkroom, FocaFrame WASM EXIF photo frames, and CC-BY-4.0 camera datasets.">
+  <title>Lenscript Studio (CameraWorkflow) — Local-First Photography Tools, WebGL2 LUT Darkroom &amp; Open Camera Datasets</title>
+  <meta name="description" content="Official GitHub Pages index for Lenscript (光子方程 / CameraWorkflow.com): 18+ zero-upload browser photography tools (Shutter Count, AI Metadata &amp; C2PA Remover, Nikon NP3, RAW-to-JPG, Sensor Test), ToneDeck 2.0 WebGL2 LUT darkroom ($4.99/$19.99 one-time), FocaFrame WASM EXIF frames, and CC-BY-4.0 camera datasets.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://zhousodo.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lenscript Studio — Local-First Photography Tools &amp; Open Datasets">
-  <meta property="og:description" content="Free zero-upload browser photography tools, ToneDeck 2.0 WebGL2 film darkroom, FocaFrame Rust/WASM EXIF borders, and CC-BY-4.0 camera protocol &amp; EXIF datasets.">
+  <meta property="og:title" content="Lenscript Studio (CameraWorkflow) — Local-First Photography Tools &amp; Open Datasets">
+  <meta property="og:description" content="18+ free zero-upload browser photography tools on CameraWorkflow.com, ToneDeck 2.0 WebGL2 film darkroom, FocaFrame Rust/WASM EXIF borders, and CC-BY-4.0 camera protocol &amp; EXIF datasets.">
   <meta property="og:url" content="https://zhousodo.github.io/">
-  <meta property="og:image" content="https://lenscript.cn/logo-512.png">
+  <meta property="og:image" content="https://cameraworkflow.com/logo-512.png">
   <style>
     :root {
       --bg: #0f1115;
@@ -92,22 +92,24 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Lenscript Studio — Local-First Photography Tools & Open Datasets",
+    "name": "Lenscript Studio (CameraWorkflow) — Local-First Photography Tools & Open Datasets",
     "url": "https://zhousodo.github.io/",
-    "description": "Developer portal indexing Lenscript local-first browser photography tools, ToneDeck 2.0 WebGL2 3D LUT studio, FocaFrame WASM EXIF photo frames, mobile apps, and CC-BY-4.0 datasets.",
+    "description": "Developer portal indexing Lenscript / CameraWorkflow.com local-first browser photography tools, ToneDeck 2.0 WebGL2 3D LUT studio, FocaFrame WASM EXIF photo frames, mobile apps, and CC-BY-4.0 datasets.",
     "publisher": {
       "@type": "Organization",
       "name": "Lenscript",
-      "alternateName": "光子方程",
-      "url": "https://lenscript.cn/en/",
-      "logo": "https://lenscript.cn/logo-512.png",
+      "alternateName": ["CameraWorkflow", "光子方程"],
+      "url": "https://cameraworkflow.com/",
+      "logo": "https://cameraworkflow.com/logo-512.png",
       "email": "donaldkuke@gmail.com",
       "sameAs": [
-        "https://lenscript.cn/en/",
+        "https://cameraworkflow.com/",
+        "https://lenscript.cn/",
         "https://tonedeck.lenscript.cn/",
         "https://mark.lenscript.cn/en/",
         "https://github.com/zhousodo",
         "https://github.com/zhousodo/MarkLenscript",
+        "https://github.com/zhousodo/camera-shutter-count",
         "https://apps.apple.com/developer/id6829580332"
       ]
     }
@@ -116,16 +118,17 @@
 </head>
 <body>
   <header>
-    <div class="eyebrow">Lenscript (光子方程) · Independent Developer Team</div>
+    <div class="eyebrow">Lenscript (光子方程) · CameraWorkflow.com · Independent Developer Team</div>
     <h1>Local-First Photography Tools &amp; Open Datasets</h1>
     <p class="lead">
-      Browser-native WebGL2 &amp; Rust/WebAssembly photography utilities, one-time buyout mobile apps, and open CC-BY-4.0 camera engineering datasets — built for zero cloud uploads and zero mandatory subscriptions.
+      Browser-native WebGL2 &amp; Rust/WebAssembly photography utilities, 18+ zero-upload camera lab tools, one-time buyout mobile apps, and open CC-BY-4.0 camera engineering datasets — built for zero cloud uploads and zero mandatory subscriptions.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://lenscript.cn/en/">Lenscript Official Hub</a>
+      <a class="btn btn-primary" href="https://cameraworkflow.com/">Global Hub (CameraWorkflow.com)</a>
       <a class="btn" href="https://tonedeck.lenscript.cn/">ToneDeck 2.0 Film LUT Studio</a>
       <a class="btn" href="https://mark.lenscript.cn/en/">FocaFrame EXIF Borders</a>
-      <a class="btn" href="https://lenscript.cn/en/lab/">Free Photography Lab</a>
+      <a class="btn" href="https://cameraworkflow.com/lab/">18+ Free Lab Tools</a>
+      <a class="btn" href="https://lenscript.cn/">简体中文官网 (lenscript.cn)</a>
     </div>
   </header>
 
@@ -135,61 +138,63 @@
       <div class="grid">
         <article class="card">
           <h3><a href="https://tonedeck.lenscript.cn/">ToneDeck 2.0 — WebGL2 Film Darkroom &amp; 3D LUT Studio</a></h3>
-          <p>60fps GPU-local film emulation supporting 45 camera Log color spaces (ACES 1.3 + MIT AgX), 66 measured 33³ LUTs, live scopes, and 21 export formats (.cube, .xmp, .dng, .drfx, .dctl, .NP3). Free local preview; optional one-time buyout ($9 / $49).</p>
+          <p>60fps GPU-local film emulation supporting 45 camera Log color spaces (ACES 1.3 + MIT AgX), 66 measured 33³ LUTs, live scopes, and 21 export formats (.cube, .xmp, .dng, .drfx, .dctl, .NP3). Free local preview; optional one-time buyout ($4.99 Creator Pack / $19.99 Founder Lifetime; CN ¥9.9 / ¥59.9 — zero subscriptions).</p>
           <div class="links">
             <a href="https://tonedeck.lenscript.cn/tools/sony-slog3-converter">Sony S-Log3 Converter</a>
             <a href="https://tonedeck.lenscript.cn/tools/dji-dlog-m-converter">DJI D-Log M Converter</a>
             <a href="https://tonedeck.lenscript.cn/tools/cube-to-lightroom-xmp-dng">.CUBE to Lightroom XMP/DNG</a>
             <a href="https://tonedeck.lenscript.cn/compare/best-film-emulation-tools-2026">8-Tool Film Emulation Comparison</a>
-            <a href="https://tonedeck.lenscript.cn/pricing">One-Time Pricing</a>
+            <a href="https://tonedeck.lenscript.cn/pricing">One-Time Pricing ($4.99 / $19.99)</a>
           </div>
         </article>
 
         <article class="card">
           <h3><a href="https://mark.lenscript.cn/en/">FocaFrame — Rust/WASM EXIF Photo Border Studio</a></h3>
-          <p>Free browser WebAssembly studio for 55 gallery &amp; film EXIF photo borders across 29 camera brands, preserving Display P3/Adobe RGB ICC profiles while forcibly stripping GPS coordinates and hidden IFD1 thumbnails on export.</p>
+          <p>Free browser WebAssembly studio for 55 gallery &amp; film EXIF photo borders across 29 camera brands and 11 RAW formats, preserving Display P3/Adobe RGB ICC profiles while forcibly stripping GPS coordinates and hidden IFD1 thumbnails on export.</p>
           <div class="links">
             <a href="https://mark.lenscript.cn/en/">Launch Web Studio</a>
             <a href="https://mark.lenscript.cn/en/compare/">EXIF Frame Comparison</a>
-            <a href="https://lenscript.cn/en/products/mark/">Product Guide</a>
+            <a href="https://cameraworkflow.com/products/mark/">Product Guide</a>
             <a href="https://github.com/zhousodo/MarkLenscript">Showcase Repo</a>
           </div>
         </article>
 
         <article class="card">
-          <h3><a href="https://lenscript.cn/en/products/solpin/sun/">SolPin Web — NOAA Sun, Moon &amp; Milky Way Planner</a></h3>
+          <h3><a href="https://cameraworkflow.com/products/solpin/sun/">SolPin Web — NOAA Sun, Moon &amp; Milky Way Planner</a></h3>
           <p>Client-side NOAA solar azimuth, golden/blue hour windows, Jean Meeus lunar phase illumination, and 12-month Sagittarius A* Milky Way Core visibility across custom coordinates or 133 global photo spots.</p>
           <div class="links">
-            <a href="https://lenscript.cn/en/products/solpin/sun/">Open Sun Planner</a>
-            <a href="https://lenscript.cn/en/products/solpin/">SolPin Overview</a>
-            <a href="https://lenscript.cn/en/compare/best-sun-planner-apps/">Sun Planner Comparison</a>
+            <a href="https://cameraworkflow.com/products/solpin/sun/">Open Sun Planner</a>
+            <a href="https://cameraworkflow.com/products/solpin/">SolPin Overview</a>
+            <a href="https://cameraworkflow.com/compare/best-sun-planner-apps/">Sun Planner Comparison</a>
           </div>
         </article>
       </div>
     </section>
 
     <section>
-      <h2>Free Browser Photography Lab (100% Client-Side)</h2>
+      <h2>Free Browser Photography Lab (18+ Tools · 100% Client-Side)</h2>
       <ul class="clean">
-        <li><a href="https://lenscript.cn/en/lab/"><strong>Lenscript Photography Lab Hub</strong></a> — Complete index of zero-upload calculators and open optical tools.</li>
-        <li><a href="https://lenscript.cn/en/lab/shutter-count/"><strong>Browser Shutter Count Checker</strong></a> — Locally decodes Sony ARW (Tag 0x9050), Nikon NEF (Tag 0x00A7), Fujifilm RAF (Tag 0x1438), and Pentax PEF (Tag 0x005D) without uploading files. (<a href="https://lenscript.cn/en/compare/best-shutter-count-checkers/">Shutter Checker Comparison</a> · <a href="https://github.com/zhousodo/camera-shutter-count">MIT Open-Source Library &amp; CLI</a>)</li>
-        <li><a href="https://lenscript.cn/en/lab/exif/"><strong>EXIF, XMP &amp; GPS Privacy Inspector</strong></a> — Inspect shooting metadata and selectively strip GPS tags directly in browser memory. (<a href="https://lenscript.cn/en/compare/best-exif-border-apps/">EXIF Border App Comparison</a>)</li>
-        <li><a href="https://lenscript.cn/en/lab/crop-factor/"><strong>Sensor Crop Factor &amp; Equivalent Focal Length Calculator</strong></a> — Field of view and full-frame equivalence across Medium Format, Full Frame, APS-C, Micro Four Thirds, and 1-inch sensors.</li>
-        <li><a href="https://lenscript.cn/en/lab/dof/"><strong>Depth of Field, Hyperfocal &amp; Diffraction Calculator</strong></a> — Exact DoF bounds and 550nm Airy disk diffraction limits.</li>
-        <li><a href="https://lenscript.cn/en/lab/astro-shutter/"><strong>Astrophotography NPF vs. 500-Rule Calculator</strong></a> — Pixel-pitch shutter limits for pinpoint stars on high-megapixel bodies.</li>
-        <li><a href="https://lenscript.cn/en/lab/exposure/"><strong>Exposure &amp; ND Filter Reciprocity Calculator</strong></a> — Multi-stop ND filter shutter timing and handheld speed reference.</li>
-        <li><a href="https://lenscript.cn/en/lab/storage-calc/"><strong>RAW &amp; 4K/8K Memory Card Storage Calculator</strong></a> — Capacity planning for high-bitrate cinema and stills shoots.</li>
-        <li><a href="https://lenscript.cn/en/tools/recipe-lab/"><strong>Sony PlayMemories Recipe Lab (CN Localization)</strong></a> — 77 in-camera film color recipes for supported Sony PlayMemories bodies (<a href="https://lenscript.cn/tools/recipe-lab/">中文页</a>).</li>
+        <li><a href="https://cameraworkflow.com/lab/"><strong>CameraWorkflow Photography Lab Hub</strong></a> — Complete index of 18+ zero-upload browser tools, calculators, and open optical utilities (<a href="https://lenscript.cn/lab/">简体中文版</a>).</li>
+        <li><a href="https://cameraworkflow.com/lab/ai-metadata-remover/"><strong>AI Metadata &amp; C2PA Lossless Remover (New)</strong></a> — Surgically strips JPEG APP11 C2PA JUMBF boxes and IPTC <code>DigitalSourceType</code> / XMP AI editing tags that cause false Instagram &amp; TikTok "AI info" flags on real camera photos, without re-encoding pixels or touching camera EXIF &amp; ICC profiles.</li>
+        <li><a href="https://cameraworkflow.com/lab/shutter-count/"><strong>Browser Shutter Count Checker</strong></a> — Locally decodes Sony ARW (Tag 0x9050), Nikon NEF (Tag 0x00A7), Fujifilm RAF (Tag 0x1438), and Pentax PEF (Tag 0x005D) without uploading files. (<a href="https://cameraworkflow.com/compare/best-shutter-count-checkers/">Shutter Checker Comparison</a> · <a href="https://github.com/zhousodo/camera-shutter-count">MIT Open-Source Library &amp; CLI</a>)</li>
+        <li><a href="https://cameraworkflow.com/lab/nikon-np3/"><strong>Nikon .NP3 / .YF4 Flexible Color Film Recipe Converter</strong></a> — Convert, inspect, and build browser-local Nikon EXPEED 6 &amp; Z-series custom Picture Control recipes (<code>.NP3</code> / <code>.YF4</code>) with zero cloud account.</li>
+        <li><a href="https://cameraworkflow.com/lab/shutter-sound/"><strong>Custom Camera Shutter Sound Creator (8 kHz WAV)</strong></a> — Craft and export firmware-compliant 8 kHz custom shutter sounds locally in the browser for compatible mirrorless bodies.</li>
+        <li><a href="https://cameraworkflow.com/lab/raw-to-jpg/"><strong>Zero-Upload Browser RAW-to-JPG Converter</strong></a> — Locally extract and convert camera RAW files (ARW, NEF, CR3, RAF, DNG, ORF) to clean full-quality JPEGs in browser memory.</li>
+        <li><a href="https://cameraworkflow.com/lab/sensor-test/"><strong>Camera Sensor Hot/Dead Pixel &amp; Dust Inspector</strong></a> — Client-side dark-frame hot-pixel and bright-frame sensor-dust diagnostic inspector.</li>
+        <li><a href="https://cameraworkflow.com/lab/exif/"><strong>EXIF, XMP &amp; GPS Privacy Inspector</strong></a> — Inspect shooting metadata and selectively strip GPS tags and hidden IFD1 thumbnails directly in browser memory. (<a href="https://cameraworkflow.com/compare/best-exif-border-apps/">EXIF Border App Comparison</a>)</li>
+        <li><a href="https://cameraworkflow.com/lab/film-recipe/"><strong>In-Camera Film Recipe Studio</strong></a> · <a href="https://cameraworkflow.com/lab/exif-stats/"><strong>EXIF Lens &amp; Focal Length Stats</strong></a> · <a href="https://cameraworkflow.com/lab/carousel-split/"><strong>Seamless Carousel Splitter</strong></a> · <a href="https://cameraworkflow.com/lab/social-crop/"><strong>Social Aspect Cropper</strong></a> · <a href="https://cameraworkflow.com/lab/print-size/"><strong>Print DPI &amp; Viewing Distance</strong></a> · <a href="https://cameraworkflow.com/lab/timelapse/"><strong>Timelapse Interval Calculator</strong></a></li>
+        <li><a href="https://cameraworkflow.com/lab/crop-factor/"><strong>Sensor Crop Factor &amp; Equivalent Focal Length</strong></a> · <a href="https://cameraworkflow.com/lab/dof/"><strong>Depth of Field &amp; Diffraction</strong></a> · <a href="https://cameraworkflow.com/lab/astro-shutter/"><strong>Astrophotography NPF vs. 500-Rule</strong></a> · <a href="https://cameraworkflow.com/lab/exposure/"><strong>Exposure &amp; ND Filter Reciprocity</strong></a> · <a href="https://cameraworkflow.com/lab/storage-calc/"><strong>RAW &amp; 4K/8K Storage Calculator</strong></a></li>
+        <li><a href="https://cameraworkflow.com/tools/recipe-lab/"><strong>Sony PlayMemories Recipe Lab</strong></a> — 77 in-camera film color recipes for supported Sony PlayMemories bodies (<a href="https://lenscript.cn/tools/recipe-lab/">中文页</a>).</li>
       </ul>
     </section>
 
     <section>
       <h2>Open-Source Software &amp; CC-BY-4.0 Datasets</h2>
       <ul class="clean">
-        <li><a href="https://github.com/zhousodo/camera-shutter-count"><strong>camera-shutter-count (MIT, Zero Dependencies)</strong></a> — Browser &amp; Node.js TypeScript/ESM library + CLI decoding Sony, Nikon, Fujifilm &amp; Pentax shutter counts and losslessly stripping JPEG EXIF/XMP GPS &amp; IFD1 thumbnails in-place. (<a href="https://lenscript.cn/en/lab/shutter-count/">Live Web Lab</a> · <a href="https://github.com/zhousodo/camera-shutter-count/releases/tag/v1.0.0">Release v1.0.0</a>)</li>
-        <li><a href="https://lenscript.cn/en/lab/camera-protocols-2026/"><strong>2026 Camera Wireless &amp; USB Protocol Study (166 Bodies)</strong></a> — Statistical breakdown across Sony, Canon, Nikon, Fujifilm &amp; Ricoh GR, including 5 GHz vs 2.4 GHz support and EU RED SSH/Secure BLE changes (1/166 Sony α7C II hardware E0 logged; 165 protocol-profiled). Raw JSON: <a href="https://lenscript.cn/data/camera-protocols-2026.json">camera-protocols-2026.json</a> · <a href="https://lenscript.cn/en/compare/best-camera-tethering-apps/">Tethering App Comparison</a></li>
-        <li><a href="https://lenscript.cn/en/lab/exif-matrix/"><strong>Reproducible exiftool 12.76 EXIF Survival Matrix</strong></a> — 9 sharing/export workflow tests plus selective GPS/IFD1 stripping commands. Raw JSON: <a href="https://lenscript.cn/data/exif-survival-matrix.json">exif-survival-matrix.json</a></li>
-        <li><a href="https://lenscript.cn/data/sensor-coc-reference.json"><strong>10-Format Sensor Circle of Confusion &amp; Diffraction Dataset</strong></a> — Open JSON reference backing the DoF &amp; Crop Factor calculators.</li>
+        <li><a href="https://github.com/zhousodo/camera-shutter-count"><strong>camera-shutter-count (MIT, Zero Dependencies)</strong></a> — Browser &amp; Node.js TypeScript/ESM library + CLI decoding Sony, Nikon, Fujifilm &amp; Pentax shutter counts and losslessly stripping JPEG EXIF/XMP GPS &amp; IFD1 thumbnails in-place. (<a href="https://cameraworkflow.com/lab/shutter-count/">Live Web Lab</a> · <a href="https://github.com/zhousodo/camera-shutter-count/releases/tag/v1.0.0">Release v1.0.0</a>)</li>
+        <li><a href="https://cameraworkflow.com/lab/camera-protocols-2026/"><strong>2026 Camera Wireless &amp; USB Protocol Study (166 Bodies)</strong></a> — Statistical breakdown across Sony, Canon, Nikon, Fujifilm &amp; Ricoh GR, including 5 GHz vs 2.4 GHz support (38.6% still 2.4 GHz-only) and EU RED SSH/Secure BLE changes (1/166 Sony α7C II hardware E0 verified; 165 protocol-archived). Raw JSON: <a href="https://cameraworkflow.com/data/camera-protocols-2026.json">camera-protocols-2026.json</a> · <a href="https://cameraworkflow.com/compare/best-camera-tethering-apps/">Tethering App Comparison</a></li>
+        <li><a href="https://cameraworkflow.com/lab/exif-matrix/"><strong>Reproducible exiftool 12.76 EXIF Survival Matrix</strong></a> — 9 sharing/export workflow tests plus selective GPS/IFD1 stripping commands. Raw JSON: <a href="https://cameraworkflow.com/data/exif-survival-matrix.json">exif-survival-matrix.json</a></li>
+        <li><a href="https://cameraworkflow.com/data/sensor-coc-reference.json"><strong>10-Format Sensor Circle of Confusion &amp; Diffraction Dataset</strong></a> — Open JSON reference backing the DoF &amp; Crop Factor calculators.</li>
       </ul>
     </section>
 
@@ -206,43 +211,43 @@
         <tbody>
           <tr>
             <td><strong>Zlens</strong></td>
-            <td>Multi-brand camera wireless remote, live view LUT monitor &amp; RAW hub (166 camera profiles; Sony α7C II E0 hardware-verified)</td>
-            <td><a href="https://lenscript.cn/en/products/zlens/">English</a> · <a href="https://lenscript.cn/ja/products/zlens/">日本語</a></td>
+            <td>Multi-brand camera wireless remote, live view LUT monitor &amp; RAW hub (1/166 Sony α7C II hardware E0 verified + 165 protocol-archived)</td>
+            <td><a href="https://cameraworkflow.com/products/zlens/">English</a> · <a href="https://cameraworkflow.com/ja/products/zlens/">日本語</a> · <a href="https://lenscript.cn/products/zlens/">中文</a></td>
           </tr>
           <tr>
             <td><strong>Zimuth</strong></td>
             <td>Independent Wi-Fi, USB-C &amp; UVC cinema field monitor for Nikon Z cameras (hardware-verified on Nikon ZR, Z9 &amp; Z5II)</td>
-            <td><a href="https://lenscript.cn/en/products/zimuth/">lenscript.cn/en/products/zimuth/</a></td>
+            <td><a href="https://cameraworkflow.com/products/zimuth/">cameraworkflow.com/products/zimuth/</a></td>
           </tr>
           <tr>
             <td><strong>Zpocket</strong></td>
             <td>Independent wireless monitor, gimbal control, teleprompter &amp; LUT studio for handheld pocket gimbals</td>
-            <td><a href="https://lenscript.cn/en/products/zpocket/">lenscript.cn/en/products/zpocket/</a></td>
+            <td><a href="https://cameraworkflow.com/products/zpocket/">cameraworkflow.com/products/zpocket/</a></td>
           </tr>
           <tr>
             <td><strong>FocaFrame</strong></td>
             <td>55 EXIF gallery &amp; film borders with native HEIC support, batch export &amp; mandatory GPS strip</td>
-            <td><a href="https://mark.lenscript.cn/en/">mark.lenscript.cn/en/</a> · <a href="https://lenscript.cn/en/products/mark/">Product Page</a></td>
+            <td><a href="https://mark.lenscript.cn/en/">mark.lenscript.cn/en/</a> · <a href="https://cameraworkflow.com/products/mark/">Product Page</a></td>
           </tr>
           <tr>
             <td><strong>KataPose</strong></td>
             <td>108 illustrated portrait poses across 34 scenes with live AR viewfinder outlines &amp; offline voice cues</td>
-            <td><a href="https://lenscript.cn/en/products/katapose/">lenscript.cn/en/products/katapose/</a></td>
+            <td><a href="https://cameraworkflow.com/products/katapose/">cameraworkflow.com/products/katapose/</a></td>
           </tr>
           <tr>
             <td><strong>PopWalk (Buji)</strong></td>
             <td>Offline 3D miniature street photo-walk journal &amp; 60fps reels from camera roll EXIF</td>
-            <td><a href="https://lenscript.cn/en/products/buji/">lenscript.cn/en/products/buji/</a></td>
+            <td><a href="https://cameraworkflow.com/products/buji/">cameraworkflow.com/products/buji/</a></td>
           </tr>
           <tr>
             <td><strong>PinWake</strong></td>
             <td>Local-first saved-place map (30+ link parsers + batch screenshot OCR) &amp; 200m walking proximity alerts</td>
-            <td><a href="https://lenscript.cn/en/products/pinwake/">lenscript.cn/en/products/pinwake/</a></td>
+            <td><a href="https://cameraworkflow.com/products/pinwake/">cameraworkflow.com/products/pinwake/</a></td>
           </tr>
           <tr>
             <td><strong>SolPin</strong></td>
             <td>NOAA solar/lunar/Milky Way light planner &amp; 133 global photo spots (Web live; iOS pending App Store review)</td>
-            <td><a href="https://lenscript.cn/en/products/solpin/">lenscript.cn/en/products/solpin/</a></td>
+            <td><a href="https://cameraworkflow.com/products/solpin/">cameraworkflow.com/products/solpin/</a></td>
           </tr>
         </tbody>
       </table>
@@ -255,7 +260,8 @@
   <footer>
     <p>
       Maintained by <strong>Lenscript (光子方程)</strong> ·
-      <a href="https://lenscript.cn/en/">lenscript.cn/en/</a> ·
+      <a href="https://cameraworkflow.com/">cameraworkflow.com</a> ·
+      <a href="https://lenscript.cn/">lenscript.cn (中文)</a> ·
       <a href="https://github.com/zhousodo">github.com/zhousodo</a> ·
       <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a>
     </p>

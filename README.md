@@ -1,12 +1,18 @@
-# Lenscript Studio — Developer Portal (`zhousodo.github.io`)
+# Lenscript Studio (CameraWorkflow) — Developer Portal (`zhousodo.github.io`)
 
-Official GitHub Pages index for **[Lenscript (光子方程)](https://lenscript.cn/en/)**, an independent developer team building local-first photography web tools, one-time buyout mobile apps, and open CC-BY-4.0 camera engineering datasets.
+Official GitHub Pages index for **[Lenscript (光子方程) / CameraWorkflow.com](https://cameraworkflow.com/)**, an independent developer team building local-first photography web tools, one-time buyout mobile apps, and open CC-BY-4.0 camera engineering datasets.
 
-- **Official Hub**: https://lenscript.cn/en/
-- **ToneDeck 2.0 (WebGL2 Film Darkroom & 3D LUT Studio)**: https://tonedeck.lenscript.cn/
+- **Global Official Hub**: https://cameraworkflow.com/ (简体中文主站: https://lenscript.cn/)
+- **ToneDeck 2.0 (WebGL2 Film Darkroom & 3D LUT Studio — `$4.99` Creator Pack / `$19.99` Founder Lifetime, CN `¥9.9 / ¥59.9`)**: https://tonedeck.lenscript.cn/
 - **FocaFrame (Rust/WASM EXIF Photo Borders & GPS Stripper)**: https://mark.lenscript.cn/en/
-- **Free Photography Lab (Shutter Count, EXIF, DoF, Crop Factor, NPF Astro, Sun Planner)**: https://lenscript.cn/en/lab/
+- **18+ Free Zero-Upload Photography Lab Tools**: https://cameraworkflow.com/lab/
+  - **AI Metadata & C2PA Lossless Remover**: https://cameraworkflow.com/lab/ai-metadata-remover/
+  - **Browser Shutter Count Checker**: https://cameraworkflow.com/lab/shutter-count/
+  - **Nikon `.NP3 / .YF4` Film Recipe Converter**: https://cameraworkflow.com/lab/nikon-np3/
+  - **Custom Camera Shutter Sound Creator (8 kHz WAV)**: https://cameraworkflow.com/lab/shutter-sound/
+  - **Zero-Upload RAW-to-JPG Converter**: https://cameraworkflow.com/lab/raw-to-jpg/
+  - **Camera Sensor Hot/Dead Pixel Inspector**: https://cameraworkflow.com/lab/sensor-test/
 - **Open-Source MIT Library (`camera-shutter-count`)**: https://github.com/zhousodo/camera-shutter-count
-- **Open Datasets (CC-BY-4.0)**: [166-Camera Wireless Protocols](https://lenscript.cn/en/lab/camera-protocols-2026/) · [exiftool 12.76 EXIF Survival Matrix](https://lenscript.cn/en/lab/exif-matrix/)
+- **Open Datasets (CC-BY-4.0)**: [166-Camera Wireless Protocols](https://cameraworkflow.com/lab/camera-protocols-2026/) · [exiftool 12.76 EXIF Survival Matrix](https://cameraworkflow.com/lab/exif-matrix/)
 
 Live page: https://zhousodo.github.io/
