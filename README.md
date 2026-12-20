@@ -1,14 +1,14 @@
 <p align="center">
   <a href="https://zhousodo.github.io/">
-    <img src="./assets/hero-window-camera.jpg" width="100%" alt="Lenscript 光子方程 — Handy tools for people who take photos seriously." />
+    <img src="./assets/mag-alpine-cover.jpg" width="100%" alt="Lenscript 光子方程 — 把按下快门那一刻的光，安静留在你自己的相纸上。" />
   </a>
 </p>
 
 # Lenscript · 光子方程 (`zhousodo.github.io`)
 
-给认真拍照的人，做顺手的工具。Handy tools for people who take photos seriously.
+把按下快门那一刻的光，安静留在你自己的相纸上。  
+Light, kept as you saw it.
 
-- **Global Studio & Lab**: [cameraworkflow.com](https://cameraworkflow.com/)
+- **Global Photography Studio**: [cameraworkflow.com](https://cameraworkflow.com/)
 - **光子方程中文主站**: [lenscript.cn](https://lenscript.cn/)
-- **Studio Index**: [zhousodo.github.io](https://zhousodo.github.io/)
-- **Open-Source MIT Parser**: [`camera-shutter-count`](https://github.com/zhousodo/camera-shutter-count)
+- **影像画册导览页**: [zhousodo.github.io](https://zhousodo.github.io/)
