@@ -3,35 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lenscript (CameraWorkflow) | Local-First Optical Darkroom, Camera Lab &amp; Open Research</title>
-  <meta name="description" content="Lenscript (光子方程 / CameraWorkflow.com) builds local-first optical software: ToneDeck WebGL2 film color darkroom, FocaFrame Rust/WASM archival EXIF framing, 18+ zero-upload browser camera tools, wireless field monitors, and CC-BY-4.0 camera datasets.">
+  <title>Lenscript Studio | Handy tools for people who take photos seriously</title>
+  <meta name="description" content="Lenscript (光子方程 · cameraworkflow.com · lenscript.cn) builds local-first tools for working photographers: ToneDeck WebGL2 film darkroom, FocaFrame Rust/WASM archival borders, 18+ zero-upload camera utilities, wireless field monitors, and CC-BY-4.0 camera datasets.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://zhousodo.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lenscript — Your negatives stay in your darkroom.">
-  <meta property="og:description" content="Local-first WebGL2 film color, Rust/WASM archival framing, zero-upload camera diagnostics, cinema field monitors, and open camera research.">
+  <meta property="og:title" content="Lenscript | Handy tools for people who take photos seriously.">
+  <meta property="og:description" content="Local-first darkroom tools, field monitors, zero-upload browser camera diagnostics, and open camera protocol datasets. cameraworkflow.com · lenscript.cn">
   <meta property="og:url" content="https://zhousodo.github.io/">
-  <meta property="og:image" content="https://zhousodo.github.io/assets/hero-optical-darkroom.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:image" content="https://zhousodo.github.io/assets/hero-window-camera.jpg">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
+    /* ══ Lenscript「暗房与相纸」Design System (DESIGN.md 2026-10-06) ══
+       Light = Silver-Gelatin Rag Paper (#F4F1EA); Dark = Warm Darkroom (#121110).
+       Photos are the protagonist; interface is the frame. Zero external CDNs. */
     :root {
-      --bg: #08090c;
-      --surface: #101217;
-      --surface-elevated: #171a21;
-      --border: rgba(240, 235, 226, 0.11);
-      --border-strong: rgba(240, 235, 226, 0.22);
-      --text: #f4f1ea;
-      --muted: #a7a197;
-      --accent: #dfa03a;
-      --accent-hover: #ecb65a;
-      --max: 1140px;
+      --bg: #F4F1EA;
+      --bg-pure: #FBFAF6;
+      --bg-raised: #EAE6DC;
+      --bg-deep: #14120F;
+      --fg: #1B1915;
+      --fg-2: #58534A;
+      --fg-3: #6B655B;
+      --line: #DCD6CA;
+      --line-ui: #8E877A;
+      --line-strong: #1B1915;
+      --accent: #A8401C;
+      --accent-fg: #FFFFFF;
 
-      /* Strict 3-size body scale below hero */
-      --text-heading: 1.6875rem;
-      --text-body: 1rem;
-      --text-sm: 0.875rem;
+      --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-serif: "New York", "Iowan Old Style", "Charter", "Georgia", "Songti SC", "Noto Serif CJK SC", serif;
+      --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", ui-monospace, monospace;
+
+      --t-display: clamp(2.35rem, 1.4rem + 3.8vw, 4.5rem);
+      --t-h2: clamp(1.625rem, 1.25rem + 1.4vw, 2.5rem);
+      --t-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+      --t-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.22rem);
+      --t-body: 1rem;
+      --t-small: 0.875rem;
+      --t-meta: 0.75rem;
+
+      --gutter: clamp(20px, 4vw, 64px);
+      --wide: 1240px;
+      --section-y: clamp(68px, 5vw + 28px, 120px);
+      --section-y-loose: clamp(84px, 7vw + 24px, 148px);
+      --radius-img: 3px;
+      --radius-btn: 999px;
+      --nav-h: 64px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121110;
+        --bg-pure: #1A1917;
+        --bg-raised: #23211E;
+        --bg-deep: #0A0908;
+        --fg: #ECE8E0;
+        --fg-2: #B3ADA2;
+        --fg-3: #948E83;
+        --line: #2E2B27;
+        --line-ui: #6F695F;
+        --line-strong: #ECE8E0;
+        --accent: #E37B52;
+        --accent-fg: #121110;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #121110;
+      --bg-pure: #1A1917;
+      --bg-raised: #23211E;
+      --bg-deep: #0A0908;
+      --fg: #ECE8E0;
+      --fg-2: #B3ADA2;
+      --fg-3: #948E83;
+      --line: #2E2B27;
+      --line-ui: #6F695F;
+      --line-strong: #ECE8E0;
+      --accent: #E37B52;
+      --accent-fg: #121110;
+      color-scheme: dark;
     }
 
     *, *::before, *::after {
@@ -41,495 +95,620 @@
     html {
       scroll-behavior: smooth;
       background: var(--bg);
-      color: var(--text);
+      color: var(--fg);
     }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: var(--t-body);
       line-height: 1.68;
       background: var(--bg);
-      color: var(--text);
+      color: var(--fg);
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: var(--text);
+    .wrap {
+      max-width: var(--wide);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .meta-mono {
+      font-family: var(--font-mono);
+      font-size: var(--t-meta);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--fg-3);
+    }
+
+    /* Animated 1px safelight underline growing left-to-right (DESIGN.md §4.3) */
+    .u-link {
+      position: relative;
+      color: var(--fg);
       text-decoration: none;
-      transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-image:
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(color-mix(in srgb, var(--fg) 32%, transparent), color-mix(in srgb, var(--fg) 32%, transparent));
+      background-size: 0% 1px, 100% 1px;
+      background-position: 0 100%, 0 100%;
+      background-repeat: no-repeat;
+      padding-bottom: 2px;
+      transition: background-size 240ms var(--ease), color 160ms var(--ease);
     }
 
-    a:hover {
-      color: var(--accent-hover);
+    .u-link:hover {
+      background-size: 100% 1px, 100% 1px;
     }
 
-    .site-nav {
+    /* Top navigation with self-owned top scrim over photo hero (DESIGN.md §1 & §4.1) */
+    .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
+      height: var(--nav-h);
       z-index: 40;
-      transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      color: #ECE8E0;
+      transition: background-color 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease);
       border-bottom: 1px solid transparent;
     }
 
-    .site-nav.is-scrolled {
-      background-color: rgba(8, 9, 12, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom-color: var(--border);
+    .nav:not(.is-scrolled)::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -56px 0;
+      background: linear-gradient(180deg, rgba(10, 9, 8, 0.68) 0%, rgba(10, 9, 8, 0.42) 55%, rgba(10, 9, 8, 0) 100%);
+      pointer-events: none;
+      z-index: -1;
     }
 
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 20px 28px;
+    .nav.is-scrolled {
+      background-color: color-mix(in srgb, var(--bg) 93%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--line);
+      color: var(--fg);
+    }
+
+    .nav__inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .brand-wordmark {
+    .brand {
       display: inline-flex;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
-      font-size: 1.1875rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text);
+      text-decoration: none;
+      color: inherit;
       white-space: nowrap;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: var(--text-sm);
+    .brand__zh {
+      font-size: 1.0625rem;
       font-weight: 500;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    /* Full-bleed Wetzlar darkroom hero stage */
-    .hero {
-      position: relative;
-      width: 100%;
-      min-height: min(88dvh, 780px);
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background-color: #060709;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 70% center;
-      opacity: 0.94;
-      pointer-events: none;
-    }
-
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(8, 9, 12, 0.94) 0%, rgba(8, 9, 12, 0.76) 44%, rgba(8, 9, 12, 0.14) 76%, rgba(8, 9, 12, 0.04) 100%),
-        linear-gradient(180deg, rgba(8, 9, 12, 0.50) 0%, rgba(8, 9, 12, 0) 28%, rgba(8, 9, 12, 0.76) 100%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 148px 28px 92px;
-    }
-
-    .hero h1 {
-      margin: 0 0 22px;
-      max-width: 12ch;
-      font-size: clamp(2.85rem, 6vw, 5.1rem);
-      font-weight: 700;
-      line-height: 0.99;
-      letter-spacing: -0.04em;
-      color: var(--text);
-    }
-
-    .hero p {
-      margin: 0 0 36px;
-      max-width: 50ch;
-      font-size: var(--text-body);
-      color: #c8c3b9;
-    }
-
-    .cta-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 8px;
-      background-color: var(--accent);
-      color: #090a0d;
-      font-size: var(--text-body);
-      font-weight: 600;
-      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cta-primary:hover {
-      background-color: var(--accent-hover);
-      color: #090a0d;
-      transform: translateY(-1px);
-    }
-
-    main, footer {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    .section-block {
-      padding: 88px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 48px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: var(--text-heading);
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.026em;
-      color: var(--text);
-    }
-
-    .section-intro {
-      margin: 12px 0 0;
-      max-width: 60ch;
-      font-size: var(--text-body);
-      color: var(--muted);
-    }
-
-    .studios-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px;
-    }
-
-    .studio-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .studio-thumb {
-      display: block;
-      position: relative;
-      aspect-ratio: 3 / 2;
-      border-radius: 10px;
-      overflow: hidden;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .studio-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .studio-thumb:hover img {
-      transform: scale(1.028);
-    }
-
-    .studio-item h3 {
-      margin: 0 0 10px;
-      font-size: var(--text-body);
-      font-weight: 600;
-      line-height: 1.4;
       letter-spacing: -0.01em;
     }
 
-    .studio-item p {
-      margin: 0 0 18px;
-      font-size: var(--text-body);
-      color: var(--muted);
-      max-width: 58ch;
+    .brand__en {
+      font-family: var(--font-mono);
+      font-size: var(--t-meta);
+      letter-spacing: 0.1em;
+      opacity: 0.82;
     }
 
-    .inline-routes {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.9375rem;
+    }
+
+    .nav__links a {
+      color: inherit;
+      opacity: 0.88;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .nav__links a:hover {
+      opacity: 1;
+    }
+
+    .themebtn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      opacity: 0.78;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .themebtn:hover {
+      opacity: 1;
+    }
+
+    /* Full-frame photograph Hero with .vf L-corner viewfinder (DESIGN.md §4.9 & §8.1) */
+    .hero {
+      position: relative;
+      min-height: min(92svh, 820px);
+      display: flex;
+      align-items: flex-end;
+      background: var(--bg-deep);
+      color: #ECE8E0;
+      overflow: hidden;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      display: block;
+    }
+
+    .hero__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16, 14, 12, 0.90) 0%, rgba(16, 14, 12, 0.64) 42%, rgba(16, 14, 12, 0.10) 75%, rgba(16, 14, 12, 0) 100%),
+        linear-gradient(0deg, rgba(16, 14, 12, 0.76) 0%, rgba(16, 14, 12, 0.28) 42%, rgba(16, 14, 12, 0.06) 100%);
+    }
+
+    /* Four L-shaped rangefinder corner marks */
+    .vf {
+      position: absolute;
+      inset: calc(var(--nav-h) + 12px) var(--gutter) 28px var(--gutter);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vf span {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(236, 232, 224, 0.36);
+      border-style: solid;
+    }
+
+    .vf span:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+    .vf span:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+    .vf span:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+    .vf span:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+    .hero__body {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding-top: 140px;
+      padding-bottom: 64px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: var(--text-sm);
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
     }
 
-    .inline-routes a {
-      color: var(--accent);
+    .hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--t-meta);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E37B52;
+      margin: 0 0 16px;
     }
 
-    .inline-routes a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .hero h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: var(--t-display);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.028em;
+      color: #F4F1EA;
+      max-width: 15em;
+      text-wrap: balance;
     }
 
-    /* Non-button segmented control */
-    .segmented-filter {
-      display: inline-flex;
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero__sub {
+      margin: 0 0 28px;
+      font-size: var(--t-lead);
+      color: #C9C3B8;
+      max-width: 38rem;
+    }
+
+    /* Prominent Dual-Domain Doorway (.com FIRST, .cn SECOND) */
+    .portal-pair {
+      display: flex;
       flex-wrap: wrap;
-      padding: 4px;
-      border-radius: 9px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      gap: 2px;
+      align-items: center;
+      gap: 14px 24px;
     }
 
-    .segmented-filter input[type="radio"] {
+    .btn-portal-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: var(--radius-btn);
+      background: #F4F1EA;
+      color: #181715;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .btn-portal-primary:hover {
+      background: #FFFFFF;
+    }
+
+    .btn-portal-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-portal-cn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-btn);
+      border: 1px solid rgba(236, 232, 224, 0.48);
+      color: #F4F1EA;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .btn-portal-cn:hover {
+      border-color: #F4F1EA;
+      background: rgba(244, 241, 234, 0.08);
+    }
+
+    .hero__credit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      color: #A39D92;
+      text-transform: uppercase;
+    }
+
+    /* Hanging-label self-introduction (DESIGN.md §8.2) */
+    .intro {
+      padding: var(--section-y-loose) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro__grid {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 32px;
+      align-items: baseline;
+    }
+
+    .intro__claim {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--fg);
+      max-width: 34em;
+    }
+
+    .intro__note {
+      margin: 0;
+      font-size: var(--t-body);
+      color: var(--fg-2);
+      max-width: 42rem;
+    }
+
+    /* Three stages of a shoot (出门前 / 拍摄时 / 回家后 — DESIGN.md §8.3) */
+    .stage {
+      padding: var(--section-y) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage__bar {
+      padding-top: 14px;
+      border-top: 1px solid var(--line-strong);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stage__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--t-h2);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+    }
+
+    /* Stage A: Left 5 cols tools, Right 7 cols 3:2 photo */
+    .stage-split {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .stage-split--flip {
+      grid-template-columns: 7fr 5fr;
+    }
+
+    .figure {
+      margin: 0;
+      border-radius: var(--radius-img);
+      overflow: hidden;
+      background: var(--bg-raised);
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+    }
+
+    .figcaption {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--fg-3);
+    }
+
+    /* Hairline tool entries — NO rounded shadow cards (DESIGN.md §4.4) */
+    .tool-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .tool-item {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tool-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .tool-item h3 {
+      margin: 0 0 8px;
+      font-size: var(--t-h3);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .tool-item p {
+      margin: 0 0 10px;
+      color: var(--fg-2);
+      max-width: 40rem;
+    }
+
+    .tool-routes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: var(--t-small);
+    }
+
+    .tool-routes a {
+      color: var(--fg-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .tool-routes a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Stage B (On Location): 4-column hairline row without cards */
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .field-col {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .field-col h3 {
+      margin: 0 0 8px;
+      font-size: var(--t-h3);
+      font-weight: 500;
+    }
+
+    .field-col p {
+      margin: 0 0 12px;
+      color: var(--fg-2);
+      font-size: 0.95rem;
+    }
+
+    /* Browser Lab & Open Research Index (DESIGN.md §8.5 hanging sidebar + 2-col directory) */
+    .directory-grid {
+      display: grid;
+      grid-template-columns: 3.5fr 8.5fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .directory-head h2 {
+      margin: 8px 0 14px;
+      font-family: var(--font-serif);
+      font-size: var(--t-h2);
+      font-weight: 400;
+      line-height: 1.18;
+    }
+
+    .directory-head p {
+      margin: 0 0 20px;
+      color: var(--fg-2);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tabs input[type="radio"] {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
 
-    .segmented-filter label {
+    .filter-tabs label {
       cursor: pointer;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--muted);
-      user-select: none;
-      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--fg-3);
+      transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
     }
 
-    .segmented-filter label:hover {
-      color: var(--text);
+    .filter-tabs input[type="radio"]:checked + label {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-pure);
     }
 
-    .segmented-filter input[type="radio"]:checked + label {
-      background-color: var(--surface-elevated);
-      color: var(--text);
-    }
-
-    .segmented-filter input[type="radio"]:focus-visible + label {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Hairline 2-column architectural ledger */
-    .ledger-grid {
+    .lab-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 56px;
-      border-top: 1px solid var(--border);
+      gap: 24px 40px;
     }
 
-    .ledger-entry {
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
+    .lab-item {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
     }
 
-    .ledger-entry[hidden] {
+    .lab-item[hidden] {
       display: none;
     }
 
-    .ledger-entry h3 {
+    .lab-item h3 {
       margin: 0 0 6px;
-      font-size: var(--text-body);
-      font-weight: 600;
-      line-height: 1.4;
+      font-size: 1.03rem;
+      font-weight: 500;
     }
 
-    .ledger-entry p {
+    .lab-item p {
       margin: 0;
-      font-size: var(--text-body);
-      color: var(--muted);
-      max-width: 60ch;
+      font-size: 0.9375rem;
+      color: var(--fg-2);
     }
 
-    .sublinks {
-      margin-top: 9px;
+    /* Footer */
+    footer {
+      padding: 48px 0 68px;
+      font-size: var(--t-small);
+      color: var(--fg-3);
+    }
+
+    .footer__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 15px;
-      font-size: var(--text-sm);
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px 28px;
     }
 
-    .sublinks a {
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+
+    .footer__links a {
+      color: var(--fg-2);
+      text-decoration: none;
+    }
+
+    .footer__links a:hover {
       color: var(--accent);
     }
 
-    .sublinks a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .footnote {
+      margin: 22px 0 0;
+      font-size: 0.8125rem;
+      color: var(--fg-3);
+      max-width: 64rem;
     }
 
-    /* Asymmetric open research split */
-    .datasets-split {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    .oss-spotlight {
-      padding: 32px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .oss-spotlight h3 {
-      margin: 0 0 12px;
-      font-size: var(--text-body);
-      font-weight: 600;
-    }
-
-    .oss-spotlight p {
-      margin: 0 0 20px;
-      font-size: var(--text-body);
-      color: var(--muted);
-    }
-
-    .dataset-stack {
-      border-top: 1px solid var(--border);
-    }
-
-    .dataset-row {
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dataset-row h3 {
-      margin: 0 0 8px;
-      font-size: var(--text-body);
-      font-weight: 600;
-    }
-
-    .dataset-row p {
-      margin: 0 0 8px;
-      font-size: var(--text-body);
-      color: var(--muted);
-      max-width: 62ch;
-    }
-
-    .colophon-note {
-      margin: 28px 0 0;
-      max-width: 72ch;
-      font-size: var(--text-sm);
-      color: var(--muted);
-    }
-
-    footer {
-      padding-top: 44px;
-      padding-bottom: 72px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: var(--text-sm);
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 920px) {
-      .studios-grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
-      }
-      .ledger-grid {
+    @media (max-width: 1024px) {
+      .intro__grid,
+      .stage-split,
+      .stage-split--flip,
+      .directory-grid {
         grid-template-columns: 1fr;
       }
-      .datasets-split {
-        grid-template-columns: 1fr;
-        gap: 40px;
+      .field-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 680px) {
-      .nav-inner {
-        padding: 14px 16px;
-        gap: 12px;
-      }
-      .nav-links {
-        gap: 14px;
-      }
-      .nav-links .hide-mobile {
+    @media (max-width: 640px) {
+      .nav__links .hide-sm {
         display: none;
       }
-      .hero {
-        min-height: 78dvh;
+      .nav__links {
+        gap: 14px;
       }
-      .hero-media {
-        object-position: 74% center;
-        opacity: 0.72;
+      .field-row,
+      .lab-columns {
+        grid-template-columns: 1fr;
       }
-      .hero-inner {
-        padding: 116px 20px 60px;
+      .vf {
+        inset: calc(var(--nav-h) + 8px) 16px 20px 16px;
       }
-      main, footer {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-      .section-block {
-        padding: 60px 0;
-      }
-    }
-
-    @media (max-width: 440px) {
-      .nav-links .hide-xs {
+      .hero__credit {
         display: none;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -540,9 +719,9 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Lenscript Studio (CameraWorkflow) — Local-First Optical Darkroom & Open Camera Research",
+    "name": "Lenscript Studio (CameraWorkflow) | Local-First Tools for Working Photographers",
     "url": "https://zhousodo.github.io/",
-    "description": "Official studio portal for Lenscript / CameraWorkflow.com: ToneDeck WebGL2 film color darkroom, FocaFrame Rust/WASM archival EXIF framing, 18+ zero-upload browser camera tools, field monitors, and CC-BY-4.0 datasets.",
+    "description": "Studio index for Lenscript / CameraWorkflow.com & lenscript.cn: ToneDeck WebGL2 3D LUT darkroom, FocaFrame Rust/WASM archival EXIF framing, 18+ zero-upload browser camera utilities, wireless field monitors, and CC-BY-4.0 camera datasets.",
     "publisher": {
       "@type": "Organization",
       "name": "Lenscript",
@@ -565,370 +744,345 @@
   </script>
 </head>
 <body>
-  <header class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a class="brand-wordmark" href="https://cameraworkflow.com/">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="7.5" stroke="#DFA03A" stroke-width="1.5"/>
-          <circle cx="9" cy="9" r="2.5" fill="#DFA03A"/>
-        </svg>
-        <span>Lenscript</span>
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="https://cameraworkflow.com/">
+        <span class="brand__zh">光子方程</span>
+        <span class="brand__en">LENSCRIPT</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#darkrooms">Darkrooms</a>
-        <a class="hide-xs" href="#lab">Camera lab</a>
-        <a class="hide-mobile" href="#research">Open research</a>
-        <a class="hide-mobile" href="#instruments">Field apps</a>
-        <a href="https://lenscript.cn/">光子方程</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="https://cameraworkflow.com/">cameraworkflow.com</a>
+        <a href="https://lenscript.cn/">lenscript.cn</a>
+        <a class="hide-sm" href="#workflow">Workflow</a>
+        <a class="hide-sm" href="#lab">18+ Lab</a>
+        <a class="hide-sm" href="#research">Open Data</a>
+        <button class="themebtn" id="themebtn" type="button" aria-label="Switch color theme">PAPER / DARK</button>
       </nav>
     </div>
   </header>
 
-  <section class="hero" aria-label="Manifesto">
-    <img class="hero-media" src="./assets/hero-optical-darkroom.jpg" alt="" width="1600" height="900" fetchpriority="high">
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <h1>Your negatives stay in your darkroom.</h1>
-      <p>Optical color grading, archival EXIF framing, browser camera diagnostics, and cinema field monitors running entirely on your own silicon.</p>
-      <a class="cta-primary" href="https://cameraworkflow.com/">
-        <span>Enter CameraWorkflow</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+  <section class="hero" aria-label="Opening">
+    <div class="hero__media">
+      <img src="./assets/hero-window-camera.jpg" alt="A black mechanical 35mm rangefinder camera and linen notebook resting by a cabin window overlooking misty dawn mountain ridges" width="1600" height="840" fetchpriority="high">
+    </div>
+    <div class="vf" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap hero__body">
+      <div>
+        <p class="hero__eyebrow">LENSCRIPT  ·  光子方程</p>
+        <h1>
+          <span>Handy tools for people</span>
+          <span>who take photos seriously.</span>
+        </h1>
+        <p class="hero__sub">给认真拍照的人，做顺手的工具。照片留在你自己的机器里处理，不传云端。</p>
+        <div class="portal-pair">
+          <a class="btn-portal-primary" href="https://cameraworkflow.com/">cameraworkflow.com (Global) ↗</a>
+          <a class="btn-portal-cn" href="https://lenscript.cn/">lenscript.cn (中文主站) ↗</a>
+        </div>
+      </div>
+      <div class="hero__credit">35MM · LOCAL SILICON · ZERO CLOUD UPLOAD</div>
     </div>
   </section>
 
-  <main>
-    <section class="section-block" id="darkrooms">
-      <div class="section-head">
+  <main id="main" tabindex="-1">
+    <section class="intro">
+      <div class="wrap intro__grid">
+        <div class="meta-mono">WHO WE ARE · 我们是谁</div>
         <div>
-          <h2>Browser optical darkrooms</h2>
-          <p class="section-intro">Modern imaging software should feel like a quiet darkroom bench, not a cloud subscription gate. Every pixel is rendered locally via WebGL2 and Rust WebAssembly.</p>
+          <p class="intro__claim">We shoot landscapes, streets, and portraits, and write our own darkroom software in WebGL2 and Rust so RAW negatives never leave local silicon.</p>
+          <p class="intro__note">按一次拍摄从看天光出门、现场按快门，到回家坐到屏幕前显影装裱的顺序，每件工具只管好自己那一段；研究相机协议与元数据时写出来的解析器与实测数据，按 MIT 与 CC-BY-4.0 原样公开。</p>
         </div>
-      </div>
-
-      <div class="studios-grid">
-        <article class="studio-item">
-          <a class="studio-thumb" href="https://tonedeck.lenscript.cn/">
-            <img src="./assets/studio-tonedeck.jpg" alt="35mm celluloid film strips beside an optical glass prism refracting warm amber and cyan light" width="900" height="600" loading="lazy">
-          </a>
-          <h3><a href="https://tonedeck.lenscript.cn/">ToneDeck film color darkroom</a></h3>
-          <p>60fps GPU-local film emulation transforming 45 camera Log spaces through ACES 1.3 and AgX into measured 33³ film stocks with live waveform scopes and 21 mastering outputs (.cube, .xmp, .dng, .drfx, .dctl, .NP3).</p>
-          <div class="inline-routes">
-            <a href="https://tonedeck.lenscript.cn/">Open darkroom</a>
-            <a href="https://tonedeck.lenscript.cn/tools/sony-slog3-converter">Sony S-Log3</a>
-            <a href="https://tonedeck.lenscript.cn/tools/dji-dlog-m-converter">DJI D-Log M</a>
-            <a href="https://tonedeck.lenscript.cn/tools/cube-to-lightroom-xmp-dng">CUBE to XMP</a>
-            <a href="https://tonedeck.lenscript.cn/compare/best-film-emulation-tools-2026">Emulation study</a>
-            <a href="https://tonedeck.lenscript.cn/pricing">Perpetual license</a>
-          </div>
-        </article>
-
-        <article class="studio-item">
-          <a class="studio-thumb" href="https://mark.lenscript.cn/en/">
-            <img src="./assets/studio-focaframe.jpg" alt="Bevel-cut cotton-rag gallery mat framing a monochrome architectural photograph beside a matte-black optical loupe" width="900" height="600" loading="lazy">
-          </a>
-          <h3><a href="https://mark.lenscript.cn/en/">FocaFrame archival gallery framing</a></h3>
-          <p>Museum cotton-rag mats and 35mm or 120 film borders across 55 archival styles and 29 camera makers. Preserves Display P3 color profiles while scrubbing GPS coordinates and embedded IFD1 preview thumbnails before you share.</p>
-          <div class="inline-routes">
-            <a href="https://mark.lenscript.cn/en/">Open studio</a>
-            <a href="https://mark.lenscript.cn/en/compare/">Archival comparison</a>
-            <a href="https://cameraworkflow.com/products/mark/">Field notes</a>
-            <a href="https://github.com/zhousodo/MarkLenscript">GitHub</a>
-          </div>
-        </article>
-
-        <article class="studio-item">
-          <a class="studio-thumb" href="https://cameraworkflow.com/products/solpin/sun/">
-            <img src="./assets/studio-solpin.jpg" alt="Alpine ridge silhouette at late golden hour beneath twilight stars with a lens barrel rim in the foreground" width="900" height="600" loading="lazy">
-          </a>
-          <h3><a href="https://cameraworkflow.com/products/solpin/sun/">SolPin solar and Milky Way ephemeris</a></h3>
-          <p>Client-side NOAA solar azimuth arcs, golden and blue hour elevation windows, lunar phase illumination, and 12-month Sagittarius A* Milky Way Core visibility across any coordinate or 133 curated photo spots.</p>
-          <div class="inline-routes">
-            <a href="https://cameraworkflow.com/products/solpin/sun/">Launch ephemeris</a>
-            <a href="https://cameraworkflow.com/products/solpin/">SolPin overview</a>
-            <a href="https://cameraworkflow.com/compare/best-sun-planner-apps/">Ephemeris benchmark</a>
-          </div>
-        </article>
       </div>
     </section>
 
-    <section class="section-block" id="lab">
-      <div class="section-head">
-        <div>
-          <h2>Zero-upload camera diagnostics lab</h2>
-          <p class="section-intro">Inspect mechanical shutter wear, scrub false AI metadata flags, and test sensor health directly in browser memory (<a href="https://cameraworkflow.com/lab/" style="color:var(--accent)">full English lab</a> · <a href="https://lenscript.cn/lab/" style="color:var(--accent)">简体中文实验室</a>).</p>
+    <!-- Stage 01: Before Light Breaks -->
+    <section class="stage" id="workflow">
+      <div class="wrap">
+        <div class="stage__bar">
+          <h2 class="stage__title">Before light breaks · 出门前</h2>
+          <span class="meta-mono">01 / EPHEMERIS &amp; SCOUTING</span>
         </div>
-        <div class="segmented-filter" role="radiogroup" aria-label="Filter camera lab utilities">
-          <input type="radio" name="lab-cat" id="cat-all" value="all" checked>
-          <label for="cat-all">All instruments</label>
-          <input type="radio" name="lab-cat" id="cat-meta" value="meta">
-          <label for="cat-meta">Metadata &amp; privacy</label>
-          <input type="radio" name="lab-cat" id="cat-raw" value="raw">
-          <label for="cat-raw">RAW, color &amp; sensor</label>
-          <input type="radio" name="lab-cat" id="cat-optics" value="optics">
-          <label for="cat-optics">Optics &amp; composition</label>
+        <div class="stage-split">
+          <div class="tool-stack">
+            <article class="tool-item">
+              <h3><a class="u-link" href="https://cameraworkflow.com/products/solpin/sun/">SolPin 光位 →</a></h3>
+              <p>Client-side NOAA solar azimuth, golden and blue hour elevation windows, lunar phase illumination, and 12-month Sagittarius A* Milky Way Core visibility across custom coordinates or 133 curated photo spots.</p>
+              <div class="tool-routes">
+                <a href="https://cameraworkflow.com/products/solpin/sun/">Browser Sun Planner</a>
+                <a href="https://cameraworkflow.com/products/solpin/">SolPin Overview</a>
+                <a href="https://lenscript.cn/products/solpin/">中文页</a>
+                <a href="https://cameraworkflow.com/compare/best-sun-planner-apps/">Planner Benchmark</a>
+              </div>
+            </article>
+            <article class="tool-item">
+              <h3><a class="u-link" href="https://cameraworkflow.com/products/pinwake/">PinWake 点醒 →</a></h3>
+              <p>Collects saved photo locations, cafes, and notes from 30+ map or social links and batch screenshots onto a private local map, alerting quietly when you walk within 200 meters.</p>
+              <div class="tool-routes">
+                <a href="https://cameraworkflow.com/products/pinwake/">English Overview</a>
+                <a href="https://lenscript.cn/products/pinwake/">中文页</a>
+              </div>
+            </article>
+          </div>
+          <figure class="figure">
+            <img src="./assets/stage-before-dusk.jpg" alt="Layered mountain ridges in quiet silhouette beneath an indigo blue-hour sky and thin burnt-amber horizon glow" width="1080" height="720" loading="lazy">
+            <figcaption class="figcaption">BLUE HOUR HORIZON  ·  SOLAR ELEVATION -4.2°</figcaption>
+          </figure>
         </div>
-      </div>
-
-      <div class="ledger-grid" id="lab-ledger">
-        <article class="ledger-entry" data-cat="meta">
-          <h3><a href="https://cameraworkflow.com/lab/ai-metadata-remover/">Lossless C2PA and false AI-label remover</a></h3>
-          <p>Surgically removes JPEG APP11 C2PA JUMBF containers and IPTC DigitalSourceType tags that cause social feeds to mislabel real camera photographs as AI-generated, without re-encoding pixels.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/lab/ai-metadata-remover/instagram/">Instagram false AI fix</a>
-            <a href="https://cameraworkflow.com/lab/ai-metadata-remover/c2pa/">C2PA scrubber</a>
-            <a href="https://cameraworkflow.com/lab/ai-metadata-remover/comfyui/">ComfyUI chunk cleaner</a>
-            <a href="https://cameraworkflow.com/compare/c2pa-ai-label-metadata-matrix-2026/">2026 C2PA matrix</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry" data-cat="meta">
-          <h3><a href="https://cameraworkflow.com/lab/shutter-count/">Mechanical shutter actuation reader</a></h3>
-          <p>Reads raw MakerNote shutter counters from Sony ARW, Nikon NEF, Fujifilm RAF, and Pentax PEF files locally without uploading 80 MB RAWs to remote servers.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/compare/best-shutter-count-checkers/">Reader comparison</a>
-            <a href="https://github.com/zhousodo/camera-shutter-count">Open-source MIT parser</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry" data-cat="raw">
-          <h3><a href="https://cameraworkflow.com/lab/nikon-np3/">Nikon .NP3 and .YF4 film recipe workbench</a></h3>
-          <p>Inspect, convert, and craft Nikon EXPEED 6 and Z-series Flexible Color Picture Control binaries directly in the browser.</p>
-        </article>
-
-        <article class="ledger-entry" data-cat="raw">
-          <h3><a href="https://cameraworkflow.com/lab/raw-to-jpg/">Client-side RAW-to-JPG developer</a></h3>
-          <p>Decode and extract full-resolution JPEGs from Sony ARW, Nikon NEF, Canon CR3, Fujifilm RAF, DNG, and Olympus ORF negatives offline.</p>
-        </article>
-
-        <article class="ledger-entry" data-cat="raw">
-          <h3><a href="https://cameraworkflow.com/lab/sensor-test/">Dark-frame hot-pixel and sensor dust bench</a></h3>
-          <p>Spot dead pixels, thermal hot pixels, and low-aperture sensor dust before critical commercial or astrophotography shoots.</p>
-        </article>
-
-        <article class="ledger-entry" data-cat="meta">
-          <h3><a href="https://cameraworkflow.com/lab/exif/">EXIF, XMP and hidden thumbnail auditor</a></h3>
-          <p>Inspect full MakerNote metadata trees and strip GPS coordinates alongside embedded IFD1 preview thumbnails in place.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/compare/best-exif-border-apps/">EXIF framing comparison</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry" data-cat="raw">
-          <h3><a href="https://cameraworkflow.com/lab/shutter-sound/">Custom 8 kHz camera shutter acoustics</a></h3>
-          <p>Shape and export firmware-compliant 8 kHz WAV mechanical shutter sound profiles for compatible mirrorless bodies.</p>
-        </article>
-
-        <article class="ledger-entry" data-cat="raw">
-          <h3><a href="https://cameraworkflow.com/lab/film-recipe/">In-camera film simulation recipe archive</a></h3>
-          <p>Cross-system color recipe studio paired with 77 calibrated presets for classic Sony PlayMemories cameras.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/tools/recipe-lab/">Sony PlayMemories archive</a>
-            <a href="https://lenscript.cn/tools/recipe-lab/">中文配方库</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry" data-cat="meta">
-          <h3><a href="https://cameraworkflow.com/lab/exif-stats/">Focal length and lens habit analyzer</a></h3>
-          <p>Scan an entire local photo archive in seconds to reveal the focal lengths, apertures, and lenses you actually shoot with.</p>
-        </article>
-
-        <article class="ledger-entry" data-cat="optics">
-          <h3><a href="https://cameraworkflow.com/lab/dof/">Optical depth of field and Airy diffraction</a></h3>
-          <p>True physical optics calculators modeling Circle of Confusion, hyperfocal geometry, NPF star-trail limits, and ND filter reciprocity.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/lab/crop-factor/">Format equivalence</a>
-            <a href="https://cameraworkflow.com/lab/astro-shutter/">NPF astro shutter</a>
-            <a href="https://cameraworkflow.com/lab/exposure/">ND reciprocity timer</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry" data-cat="optics">
-          <h3><a href="https://cameraworkflow.com/lab/carousel-split/">Panorama diptychs and print viewing scale</a></h3>
-          <p>Pixel-exact multi-frame panorama slicing, lossless social aspect framing, and gallery print DPI distance calculators.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/lab/social-crop/">Social aspect framing</a>
-            <a href="https://cameraworkflow.com/lab/print-size/">Gallery print DPI</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry" data-cat="optics">
-          <h3><a href="https://cameraworkflow.com/lab/timelapse/">Timelapse cadence and RAW bitrate planner</a></h3>
-          <p>Plan intervalometer cadence and card budgets across uncompressed stills and 4K or 8K cinema RAW recording streams.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/lab/storage-calc/">RAW &amp; 8K media planner</a>
-          </div>
-        </article>
       </div>
     </section>
 
-    <section class="section-block" id="research">
-      <div class="section-head">
-        <div>
-          <h2>Open-source parsers and camera protocol studies</h2>
-          <p class="section-intro">MIT-licensed binary tooling and CC-BY-4.0 empirical datasets built for the photography engineering community.</p>
+    <!-- Stage 02: On Location -->
+    <section class="stage">
+      <div class="wrap">
+        <div class="stage__bar">
+          <h2 class="stage__title">On location · 拍摄时</h2>
+          <span class="meta-mono">02 / FIELD MONITORS &amp; VIEWFINDER</span>
+        </div>
+        <div class="field-row">
+          <article class="field-col">
+            <h3><a class="u-link" href="https://cameraworkflow.com/products/zimuth/">Zimuth →</a></h3>
+            <p>Dedicated Wi-Fi, USB-C, and UVC cinema field monitor for Nikon Z cameras with waveform scopes, false color, and N-Log LUT preview, verified on Nikon ZR, Z9, and Z5II.</p>
+            <div class="tool-routes">
+              <a href="https://cameraworkflow.com/products/zimuth/">Nikon Z Monitor</a>
+            </div>
+          </article>
+          <article class="field-col">
+            <h3><a class="u-link" href="https://cameraworkflow.com/products/zlens/">Zlens 掌镜 →</a></h3>
+            <p>Multi-brand wireless tethering, live 3D LUT scopes, and RAW transfer hub combining hardware-verified Sony tethering with protocol profiles across 166 bodies.</p>
+            <div class="tool-routes">
+              <a href="https://cameraworkflow.com/products/zlens/">EN</a>
+              <a href="https://cameraworkflow.com/ja/products/zlens/">日本語</a>
+              <a href="https://lenscript.cn/products/zlens/">中文</a>
+            </div>
+          </article>
+          <article class="field-col">
+            <h3><a class="u-link" href="https://cameraworkflow.com/products/zpocket/">Zpocket →</a></h3>
+            <p>Wireless external monitor, gimbal control, coaxial teleprompter, and D-Log M LUT preview for handheld pocket gimbals.</p>
+            <div class="tool-routes">
+              <a href="https://cameraworkflow.com/products/zpocket/">Gimbal Monitor</a>
+            </div>
+          </article>
+          <article class="field-col">
+            <h3><a class="u-link" href="https://cameraworkflow.com/products/katapose/">KataPose 咔位 →</a></h3>
+            <p>108 illustrated portrait compositions across 34 real-world scenes overlaid inside a live AR viewfinder with offline voice cues.</p>
+            <div class="tool-routes">
+              <a href="https://cameraworkflow.com/products/katapose/">EN</a>
+              <a href="https://lenscript.cn/products/katapose/">中文</a>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="datasets-split">
-        <div class="oss-spotlight">
-          <h3><a href="https://github.com/zhousodo/camera-shutter-count">camera-shutter-count (MIT)</a></h3>
-          <p>Zero-dependency TypeScript library and CLI for Browser and Node.js. Decodes mechanical shutter actuations from Sony (0x9050), Nikon (0x00A7), Fujifilm (0x1438), and Pentax (0x005D) containers, documents honest firmware boundaries on Canon and Olympus bodies, and strips JPEG GPS plus IFD1 thumbnails losslessly.</p>
-          <div class="inline-routes">
-            <a href="https://github.com/zhousodo/camera-shutter-count">GitHub repository</a>
-            <a href="https://github.com/zhousodo/camera-shutter-count/releases/tag/v1.0.1">Release v1.0.1</a>
-            <a href="https://cameraworkflow.com/lab/shutter-count/">Live browser reader</a>
+    <!-- Stage 03: Back at the Desk -->
+    <section class="stage">
+      <div class="wrap">
+        <div class="stage__bar">
+          <h2 class="stage__title">Back at the desk · 回家后</h2>
+          <span class="meta-mono">03 / COLOR GRADING &amp; ARCHIVAL PRINT</span>
+        </div>
+        <div class="stage-split stage-split--flip">
+          <figure class="figure">
+            <img src="./assets/stage-after-prints.jpg" alt="Two matte silver-gelatin landscape fiber prints with wide white borders resting on a sunlit walnut table beside a wooden clothespin" width="1080" height="720" loading="lazy">
+            <figcaption class="figcaption">FIBER-BASE MATTE PRINT  ·  ZERO GPS METADATA</figcaption>
+          </figure>
+          <div class="tool-stack">
+            <article class="tool-item">
+              <h3><a class="u-link" href="https://tonedeck.lenscript.cn/">ToneDeck →</a></h3>
+              <p>60fps browser WebGL2 film color darkroom mapping 45 camera Log spaces through ACES 1.3 and AgX into 66 measured 33³ film stocks, exporting to .cube, .xmp, .dng, .drfx, .dctl, and Nikon .NP3.</p>
+              <div class="tool-routes">
+                <a href="https://tonedeck.lenscript.cn/tools/sony-slog3-converter">Sony S-Log3</a>
+                <a href="https://tonedeck.lenscript.cn/tools/dji-dlog-m-converter">DJI D-Log M</a>
+                <a href="https://tonedeck.lenscript.cn/tools/cube-to-lightroom-xmp-dng">CUBE to XMP</a>
+                <a href="https://tonedeck.lenscript.cn/compare/best-film-emulation-tools-2026">8-Tool Study</a>
+                <a href="https://tonedeck.lenscript.cn/pricing">Pricing</a>
+              </div>
+            </article>
+            <article class="tool-item">
+              <h3><a class="u-link" href="https://mark.lenscript.cn/en/">FocaFrame 镜笺 →</a></h3>
+              <p>Rust and WebAssembly framing studio for 55 cotton-rag gallery mats and 35mm or 120 film borders across 29 camera brands, stripping GPS coordinates and hidden IFD1 thumbnails on export.</p>
+              <div class="tool-routes">
+                <a href="https://mark.lenscript.cn/en/">English Studio</a>
+                <a href="https://mark.lenscript.cn/">中文工作台</a>
+                <a href="https://mark.lenscript.cn/en/compare/">Comparison</a>
+                <a href="https://cameraworkflow.com/products/mark/">Guide</a>
+                <a href="https://github.com/zhousodo/MarkLenscript">GitHub</a>
+              </div>
+            </article>
+            <article class="tool-item">
+              <h3><a class="u-link" href="https://cameraworkflow.com/products/buji/">PopWalk 步迹 →</a></h3>
+              <p>Reads local camera roll EXIF trails to compose offline 3D miniature street photo-walk journals and 60fps route reels.</p>
+              <div class="tool-routes">
+                <a href="https://cameraworkflow.com/products/buji/">EN</a>
+                <a href="https://lenscript.cn/products/buji/">中文</a>
+              </div>
+            </article>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="dataset-stack">
-          <article class="dataset-row">
-            <h3><a href="https://cameraworkflow.com/lab/camera-protocols-2026/">Wireless and USB tethering protocol study across 166 cameras</a></h3>
-            <p> Transport audit across Sony, Canon, Nikon, Fujifilm, and Ricoh GR bodies detailing 2.4 GHz vs 5 GHz radios and European RED SSH/Secure BLE firmware transitions.</p>
-            <div class="sublinks">
+    <!-- Zero-Upload Camera Lab -->
+    <section class="stage" id="lab">
+      <div class="wrap directory-grid">
+        <div class="directory-head">
+          <div class="meta-mono">18+ CLIENT-SIDE UTILITIES</div>
+          <h2>Browser camera lab</h2>
+          <p>Every file stays in local browser memory with no sign-in (<a class="u-link" href="https://cameraworkflow.com/lab/">cameraworkflow.com/lab</a> · <a class="u-link" href="https://lenscript.cn/lab/">lenscript.cn/lab</a>).</p>
+          <div class="filter-tabs" role="radiogroup" aria-label="Filter browser utilities">
+            <input type="radio" name="lcat" id="lc-all" value="all" checked><label for="lc-all">All</label>
+            <input type="radio" name="lcat" id="lc-meta" value="meta"><label for="lc-meta">Metadata</label>
+            <input type="radio" name="lcat" id="lc-raw" value="raw"><label for="lc-raw">RAW &amp; Sensor</label>
+            <input type="radio" name="lcat" id="lc-opt" value="opt"><label for="lc-opt">Optics</label>
+          </div>
+        </div>
+        <div class="lab-columns" id="lab-list">
+          <article class="lab-item" data-cat="meta">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/ai-metadata-remover/">C2PA &amp; false AI-label scrubber →</a></h3>
+            <p>Removes JPEG APP11 C2PA JUMBF boxes and DigitalSourceType tags without re-encoding pixels.</p>
+            <div class="tool-routes" style="margin-top:8px">
+              <a href="https://cameraworkflow.com/lab/ai-metadata-remover/instagram/">Instagram fix</a>
+              <a href="https://cameraworkflow.com/lab/ai-metadata-remover/c2pa/">C2PA</a>
+              <a href="https://cameraworkflow.com/lab/ai-metadata-remover/comfyui/">ComfyUI</a>
+              <a href="https://cameraworkflow.com/compare/c2pa-ai-label-metadata-matrix-2026/">2026 Matrix</a>
+            </div>
+          </article>
+          <article class="lab-item" data-cat="meta">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/shutter-count/">Mechanical shutter count reader →</a></h3>
+            <p>Decodes Sony ARW (0x9050), Nikon NEF (0x00A7), Fujifilm RAF (0x1438), and Pentax PEF (0x005D) locally.</p>
+            <div class="tool-routes" style="margin-top:8px">
+              <a href="https://cameraworkflow.com/compare/best-shutter-count-checkers/">Comparison</a>
+              <a href="https://github.com/zhousodo/camera-shutter-count">MIT Repo</a>
+            </div>
+          </article>
+          <article class="lab-item" data-cat="raw">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/nikon-np3/">Nikon .NP3 / .YF4 film recipe builder →</a></h3>
+            <p>Inspect and convert Nikon EXPEED 6 and Z-series Flexible Color Picture Control binaries offline.</p>
+          </article>
+          <article class="lab-item" data-cat="raw">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/raw-to-jpg/">Client-side RAW-to-JPG developer →</a></h3>
+            <p>Extract full-resolution JPEGs from ARW, NEF, CR3, RAF, DNG, and ORF negatives in browser memory.</p>
+          </article>
+          <article class="lab-item" data-cat="raw">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/sensor-test/">Sensor hot-pixel &amp; dust bench →</a></h3>
+            <p>Dark-frame dead/hot pixel detector and bright-frame sensor dust inspector.</p>
+          </article>
+          <article class="lab-item" data-cat="meta">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/exif/">EXIF, XMP &amp; GPS privacy inspector →</a></h3>
+            <p>Inspect MakerNote trees and strip GPS coordinates plus embedded IFD1 thumbnails in place. (<a href="https://cameraworkflow.com/compare/best-exif-border-apps/" style="color:var(--accent)">Framing study</a>)</p>
+          </article>
+          <article class="lab-item" data-cat="raw">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/shutter-sound/">8 kHz custom shutter acoustics →</a></h3>
+            <p>Craft firmware-compliant 8 kHz WAV custom shutter sounds for compatible mirrorless bodies.</p>
+          </article>
+          <article class="lab-item" data-cat="raw">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/film-recipe/">In-camera film recipe archive →</a></h3>
+            <p>Cross-brand film simulation recipes plus the <a href="https://cameraworkflow.com/tools/recipe-lab/" style="color:var(--accent)">Sony PlayMemories Lab</a> (<a href="https://lenscript.cn/tools/recipe-lab/" style="color:var(--accent)">中文</a>).</p>
+          </article>
+          <article class="lab-item" data-cat="meta">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/exif-stats/">Focal length &amp; lens habit stats →</a></h3>
+            <p>Batch-read local folders to chart your real focal length and aperture habits.</p>
+          </article>
+          <article class="lab-item" data-cat="opt">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/dof/">Depth of field &amp; optical calculators →</a></h3>
+            <p>Physical DoF, <a href="https://cameraworkflow.com/lab/crop-factor/" style="color:var(--accent)">crop factor</a>, <a href="https://cameraworkflow.com/lab/astro-shutter/" style="color:var(--accent)">NPF astro shutter</a>, and <a href="https://cameraworkflow.com/lab/exposure/" style="color:var(--accent)">ND reciprocity</a>.</p>
+          </article>
+          <article class="lab-item" data-cat="opt">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/carousel-split/">Panorama split &amp; print DPI →</a></h3>
+            <p>Seamless <a href="https://cameraworkflow.com/lab/social-crop/" style="color:var(--accent)">social framing</a>, multi-slide panorama slicing, and <a href="https://cameraworkflow.com/lab/print-size/" style="color:var(--accent)">gallery print viewing scale</a>.</p>
+          </article>
+          <article class="lab-item" data-cat="opt">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/timelapse/">Timelapse &amp; 8K RAW media planner →</a></h3>
+            <p>Interval cadence and <a href="https://cameraworkflow.com/lab/storage-calc/" style="color:var(--accent)">RAW / 4K / 8K card storage calculator</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source & CC-BY-4.0 Datasets -->
+    <section class="stage" id="research">
+      <div class="wrap directory-grid">
+        <div class="directory-head">
+          <div class="meta-mono">MIT &amp; CC-BY-4.0</div>
+          <h2>Open code &amp; camera data</h2>
+          <p>Zero-dependency binary parsers and reproducible protocol archives published for photographers and engineers.</p>
+        </div>
+        <div class="tool-stack">
+          <article class="tool-item">
+            <h3><a class="u-link" href="https://github.com/zhousodo/camera-shutter-count">camera-shutter-count (MIT) →</a></h3>
+            <p>TypeScript library and CLI for Browser and Node.js decoding mechanical shutter counts across Sony, Nikon, Fujifilm, and Pentax containers, with lossless in-place JPEG GPS and IFD1 thumbnail removal.</p>
+            <div class="tool-routes">
+              <a href="https://github.com/zhousodo/camera-shutter-count">GitHub Repo</a>
+              <a href="https://github.com/zhousodo/camera-shutter-count/releases/tag/v1.0.1">Release v1.0.1</a>
+              <a href="https://cameraworkflow.com/lab/shutter-count/">Live Web Reader</a>
+            </div>
+          </article>
+          <article class="tool-item">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/camera-protocols-2026/">166-camera wireless &amp; USB protocol archive →</a></h3>
+            <p>Transport audit across Sony, Canon, Nikon, Fujifilm, and Ricoh GR bodies covering 2.4 GHz vs 5 GHz radios and EU RED SSH/Secure BLE firmware transitions.</p>
+            <div class="tool-routes">
               <a href="https://cameraworkflow.com/data/camera-protocols-2026.json">camera-protocols-2026.json</a>
-              <a href="https://cameraworkflow.com/compare/best-camera-tethering-apps/">Tethering ecosystem study</a>
+              <a href="https://cameraworkflow.com/compare/best-camera-tethering-apps/">Tethering Study</a>
             </div>
           </article>
-
-          <article class="dataset-row">
-            <h3><a href="https://cameraworkflow.com/lab/exif-matrix/">Reproducible exiftool 12.76 EXIF survival matrix</a></h3>
-            <p>Empirical benchmark testing which social networks and export pipelines preserve or silently leak camera EXIF, ICC profiles, and GPS tags.</p>
-            <div class="sublinks">
+          <article class="tool-item">
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/exif-matrix/">exiftool 12.76 EXIF survival matrix &amp; sensor geometry →</a></h3>
+            <p>Empirical metadata retention tests across 9 social/export pipelines alongside our 10-format Circle of Confusion optical dataset.</p>
+            <div class="tool-routes">
               <a href="https://cameraworkflow.com/data/exif-survival-matrix.json">exif-survival-matrix.json</a>
-            </div>
-          </article>
-
-          <article class="dataset-row">
-            <h3><a href="https://cameraworkflow.com/data/sensor-coc-reference.json">10-format sensor Circle of Confusion and diffraction dataset</a></h3>
-            <p>Open physical geometry reference covering medium format, full frame, APS-C, Micro Four Thirds, and 1-inch optical systems.</p>
-            <div class="sublinks">
               <a href="https://cameraworkflow.com/data/sensor-coc-reference.json">sensor-coc-reference.json</a>
             </div>
           </article>
         </div>
       </div>
     </section>
-
-    <section class="section-block" id="instruments">
-      <div class="section-head">
-        <div>
-          <h2>Field monitors and mobile instruments</h2>
-          <p class="section-intro">Native iOS and Android companions built for working in the field without cellular reception or mandatory cloud accounts.</p>
-        </div>
-      </div>
-
-      <div class="ledger-grid">
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/zimuth/">Zimuth for Nikon Z</a></h3>
-          <p>Dedicated Wi-Fi, USB-C, and UVC cinema field monitor with waveform scopes, false color, and N-Log LUT preview, hardware-verified on Nikon ZR, Z9, and Z5II.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/zimuth/">Field monitor overview</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/zlens/">Zlens multi-brand monitor and tether</a></h3>
-          <p>Wireless camera control, live 3D LUT monitoring, and RAW transfer hub combining hardware-verified Sony tethering with protocol profiles across 166 bodies.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/zlens/">English</a>
-            <a href="https://cameraworkflow.com/ja/products/zlens/">日本語</a>
-            <a href="https://lenscript.cn/products/zlens/">中文介绍</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/zpocket/">Zpocket gimbal monitor and prompter</a></h3>
-          <p>Wireless external viewfinder, precision gimbal control, floating teleprompter, and D-Log M LUT monitor for handheld pocket gimbals.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/zpocket/">Product overview</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://mark.lenscript.cn/en/">FocaFrame native archival framer</a></h3>
-          <p>Batch iOS and Android gallery framing with native HEIC support, 55 film and passe-partout styles, and automatic GPS removal.</p>
-          <div class="sublinks">
-            <a href="https://mark.lenscript.cn/en/">Web darkroom</a>
-            <a href="https://cameraworkflow.com/products/mark/">Mobile overview</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/katapose/">KataPose portrait direction viewfinder</a></h3>
-          <p>108 illustrated portrait compositions across 34 real-world scenes with live AR viewfinder outlines and offline voice coaching.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/katapose/">Pose guide</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/solpin/">SolPin outdoor light planner</a></h3>
-          <p>Offline golden-hour, lunar illumination, and Milky Way Core azimuth planner across custom coordinates and 133 global landscape spots.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/solpin/">SolPin overview</a>
-            <a href="https://cameraworkflow.com/products/solpin/sun/">Browser ephemeris</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/buji/">PopWalk street photo-walk journal</a></h3>
-          <p>Turns a day's street photography EXIF trail into an offline 3D miniature citywalk map and 60fps route reel.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/buji/">PopWalk overview</a>
-          </div>
-        </article>
-
-        <article class="ledger-entry">
-          <h3><a href="https://cameraworkflow.com/products/pinwake/">PinWake saved-place proximity radar</a></h3>
-          <p>Extracts saved locations from 30+ map and social links or screenshots locally, quietly alerting you when you walk within 200 meters.</p>
-          <div class="sublinks">
-            <a href="https://cameraworkflow.com/products/pinwake/">PinWake overview</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="colophon-note">
-        Available on global <a href="https://apps.apple.com/developer/id6829580332" style="color:var(--accent)">Apple App Store</a> storefronts and Android. All camera monitors and recipe tools are independent optical utilities crafted by Lenscript, unaffiliated with any camera manufacturer.
-      </p>
-    </section>
   </main>
 
   <footer>
-    <div>Lenscript · 光子方程</div>
-    <div class="footer-links">
-      <a href="https://cameraworkflow.com/">cameraworkflow.com</a>
-      <a href="https://lenscript.cn/">lenscript.cn</a>
-      <a href="https://github.com/zhousodo">github.com/zhousodo</a>
-      <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a>
+    <div class="wrap">
+      <div class="footer__row">
+        <div><strong>Lenscript · 光子方程</strong> — Handy tools for people who take photos seriously.</div>
+        <div class="footer__links">
+          <a href="https://cameraworkflow.com/">cameraworkflow.com</a>
+          <a href="https://lenscript.cn/">lenscript.cn</a>
+          <a href="https://apps.apple.com/developer/id6829580332">Apple App Store</a>
+          <a href="https://github.com/zhousodo">github.com/zhousodo</a>
+          <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a>
+        </div>
+      </div>
+      <p class="footnote">Independent optical and darkroom software by Lenscript, unaffiliated with any camera manufacturer.</p>
     </div>
   </footer>
 
   <script>
     (function () {
-      var nav = document.getElementById('site-nav');
-      function syncNav() {
+      var nav = document.getElementById('nav');
+      function onScroll() {
         if (!nav) return;
-        if (window.scrollY > 24) {
-          nav.classList.add('is-scrolled');
-        } else {
-          nav.classList.remove('is-scrolled');
-        }
+        if (window.scrollY > 40) nav.classList.add('is-scrolled');
+        else nav.classList.remove('is-scrolled');
       }
-      window.addEventListener('scroll', syncNav, { passive: true });
-      syncNav();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-      var radios = document.querySelectorAll('input[name="lab-cat"]');
-      var entries = document.querySelectorAll('#lab-ledger .ledger-entry');
-      radios.forEach(function (radio) {
-        radio.addEventListener('change', function () {
-          var val = radio.value;
-          entries.forEach(function (entry) {
-            if (val === 'all' || entry.getAttribute('data-cat') === val) {
-              entry.removeAttribute('hidden');
-            } else {
-              entry.setAttribute('hidden', '');
-            }
+      var btn = document.getElementById('themebtn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var root = document.documentElement;
+          var cur = root.getAttribute('data-theme');
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = cur ? cur === 'dark' : sysDark;
+          root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        });
+      }
+
+      var radios = document.querySelectorAll('input[name="lcat"]');
+      var items = document.querySelectorAll('#lab-list .lab-item');
+      radios.forEach(function (r) {
+        r.addEventListener('change', function () {
+          var v = r.value;
+          items.forEach(function (el) {
+            if (v === 'all' || el.getAttribute('data-cat') === v) el.removeAttribute('hidden');
+            else el.setAttribute('hidden', '');
           });
         });
       });
