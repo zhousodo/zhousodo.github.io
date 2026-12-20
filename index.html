@@ -492,10 +492,11 @@
 
     @media (max-width: 680px) {
       .nav-inner {
-        padding: 15px 20px;
+        padding: 14px 16px;
+        gap: 12px;
       }
       .nav-links {
-        gap: 16px;
+        gap: 14px;
       }
       .nav-links .hide-mobile {
         display: none;
@@ -516,6 +517,12 @@
       }
       .section-block {
         padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .nav-links .hide-xs {
+        display: none;
       }
     }
 
@@ -569,7 +576,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#darkrooms">Darkrooms</a>
-        <a href="#lab">Camera lab</a>
+        <a class="hide-xs" href="#lab">Camera lab</a>
         <a class="hide-mobile" href="#research">Open research</a>
         <a class="hide-mobile" href="#instruments">Field apps</a>
         <a href="https://lenscript.cn/">光子方程</a>
