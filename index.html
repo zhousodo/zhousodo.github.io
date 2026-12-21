@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lenscript Studio | Handy tools for people who take photos seriously</title>
-  <meta name="description" content="Lenscript (光子方程 · cameraworkflow.com · lenscript.cn) builds local-first tools for working photographers: ToneDeck WebGL2 film darkroom, FocaFrame Rust/WASM archival borders, 18+ zero-upload camera utilities, wireless field monitors, and CC-BY-4.0 camera datasets.">
+  <meta name="description" content="Lenscript (光子方程 · cameraworkflow.com · lenscript.cn) builds local-first tools for working photographers: ToneDeck 2.0 WebGL2 film darkroom, FocaFrame Rust/WASM archival borders, 18 zero-upload browser photography utilities, wireless field monitors, and 8 CC-BY-4.0 camera datasets.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://zhousodo.github.io/">
   <meta property="og:type" content="website">
@@ -733,25 +733,47 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Lenscript Studio (CameraWorkflow) | Local-First Tools for Working Photographers",
+    "@id": "https://zhousodo.github.io/#webpage",
+    "name": "Lenscript Studio (Camera Workflow) | Local-First Tools & Open Benchmarks for Working Photographers",
     "url": "https://zhousodo.github.io/",
-    "description": "Studio index for Lenscript / CameraWorkflow.com & lenscript.cn: ToneDeck WebGL2 3D LUT darkroom, FocaFrame Rust/WASM archival EXIF framing, 18+ zero-upload browser camera utilities, wireless field monitors, and CC-BY-4.0 camera datasets.",
+    "dateModified": "2026-12-21",
+    "description": "Studio and open-engineering index for Camera Workflow by Lenscript (cameraworkflow.com & lenscript.cn): ToneDeck 2.0 WebGL2 3D LUT darkroom, FocaFrame Rust/WASM archival EXIF framing, 18 zero-upload browser photography utilities, 2 free ($0) offline desktop workstations, 7 iOS App Store apps, and 8 CC-BY-4.0 camera & C2PA datasets.",
     "publisher": {
       "@type": "Organization",
+      "@id": "https://lenscript.cn/#organization",
       "name": "Lenscript",
-      "alternateName": ["CameraWorkflow", "光子方程"],
+      "alternateName": ["光子方程", "Camera Workflow", "光子方程 Lenscript", "Lenscript 光子方程", "LensCript"],
       "url": "https://cameraworkflow.com/",
-      "logo": "https://cameraworkflow.com/logo-512.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lenscript.cn/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
       "email": "donaldkuke@gmail.com",
       "sameAs": [
         "https://cameraworkflow.com/",
         "https://lenscript.cn/",
         "https://tonedeck.lenscript.cn/",
+        "https://mark.lenscript.cn/",
         "https://mark.lenscript.cn/en/",
         "https://github.com/zhousodo",
         "https://github.com/zhousodo/MarkLenscript",
         "https://github.com/zhousodo/camera-shutter-count",
-        "https://apps.apple.com/developer/id6829580332"
+        "https://zhousodo.github.io/",
+        "https://zhousodo.github.io/photography-open-benchmarks/",
+        "https://dev.to/johnny_elon_cdb4568f17281",
+        "https://bsky.app/profile/donaldkuke.bsky.social",
+        "https://www.saashub.com/tonedeck-2-0",
+        "https://www.saashub.com/focaframe",
+        "https://apps.apple.com/us/developer/%E9%B9%8F%E4%B8%BE-%E5%91%A8/id6829580332",
+        "https://apps.apple.com/us/app/zlens-camera-tether-monitor/id6829698468",
+        "https://apps.apple.com/us/app/focaframe-film-exif-borders/id6832382348",
+        "https://apps.apple.com/us/app/katapose-portrait-pose-film/id6839091223",
+        "https://apps.apple.com/us/app/pinwake-saved-place-map-radar/id6839090366",
+        "https://apps.apple.com/us/app/zimuth-monitor-for-nikon-z/id6840709103",
+        "https://apps.apple.com/us/app/popwalk-3d-photo-walk-journal/id6840709245",
+        "https://apps.apple.com/us/app/zpocket-gimbal-monitor-luts/id6840709651"
       ]
     }
   }
@@ -770,7 +792,7 @@
         <a class="show-sm" href="https://cameraworkflow.com/">Global (.com)</a>
         <a class="show-sm" href="https://lenscript.cn/">中文 (.cn)</a>
         <a class="hide-sm" href="#workflow">Workflow</a>
-        <a class="hide-sm" href="#lab">18+ Lab</a>
+        <a class="hide-sm" href="#lab">18 Lab</a>
         <a class="hide-sm" href="#research">Open Data</a>
         <button class="themebtn" id="themebtn" type="button" aria-label="Switch color theme">PAPER / DARK</button>
       </nav>
@@ -824,6 +846,7 @@
               <p>Client-side NOAA solar azimuth, golden and blue hour elevation windows, lunar phase illumination, and 12-month Sagittarius A* Milky Way Core visibility across custom coordinates or 133 curated photo spots.</p>
               <div class="tool-routes">
                 <a href="https://cameraworkflow.com/products/solpin/sun/">Browser Sun Planner</a>
+                <a href="https://cameraworkflow.com/products/solpin/spots/">133 Global Photo Spots</a>
                 <a href="https://cameraworkflow.com/products/solpin/">SolPin Overview</a>
                 <a href="https://lenscript.cn/products/solpin/">中文页</a>
                 <a href="https://cameraworkflow.com/compare/best-sun-planner-apps/">Planner Benchmark</a>
@@ -863,9 +886,10 @@
           </article>
           <article class="field-col">
             <h3><a class="u-link" href="https://cameraworkflow.com/products/zlens/">Zlens 掌镜 →</a></h3>
-            <p>Multi-brand wireless tethering, live 3D LUT scopes, and RAW transfer hub combining hardware-verified Sony tethering with protocol profiles across 166 bodies.</p>
+            <p>Multi-brand wireless tethering, live 3D LUT scopes, and RAW transfer hub across 166 camera protocol profiles (1/166 Sony α7C II E0 hardware log; 165 protocol-derived profiles).</p>
             <div class="tool-routes">
               <a href="https://cameraworkflow.com/products/zlens/">EN</a>
+              <a href="https://cameraworkflow.com/products/zlens/cameras/">166 Bodies</a>
               <a href="https://cameraworkflow.com/ja/products/zlens/">日本語</a>
               <a href="https://lenscript.cn/products/zlens/">中文</a>
             </div>
@@ -915,13 +939,24 @@
             </article>
             <article class="tool-item">
               <h3><a class="u-link" href="https://mark.lenscript.cn/en/">FocaFrame 镜笺 →</a></h3>
-              <p>Rust and WebAssembly framing studio for 55 cotton-rag gallery mats and 35mm or 120 film borders across 29 camera brands, stripping GPS coordinates and hidden IFD1 thumbnails on export.</p>
+              <p>Rust and WebAssembly framing studio for 55 cotton-rag gallery mats and 35mm or 120 film borders across 26 optical camera brand marks, stripping GPS coordinates and hidden IFD1 thumbnails on export.</p>
               <div class="tool-routes">
                 <a href="https://mark.lenscript.cn/en/">English Studio</a>
                 <a href="https://mark.lenscript.cn/">中文工作台</a>
                 <a href="https://mark.lenscript.cn/en/compare/">Comparison</a>
                 <a href="https://cameraworkflow.com/products/mark/">Guide</a>
                 <a href="https://github.com/zhousodo/MarkLenscript">GitHub</a>
+              </div>
+            </article>
+            <article class="tool-item">
+              <h3><a class="u-link" href="https://cameraworkflow.com/download/">Caihong Color &amp; Pick Assistant ($0 Desktop) →</a></h3>
+              <p>Two permanently free ($0) offline desktop workstations: pure-Rust RAW culling with OCR bib numbering (Pick v1.3.0) and 16-bit WebGPU/Metal color retouching (Caihong v0.3.0).</p>
+              <div class="tool-routes">
+                <a href="https://cameraworkflow.com/products/caihong/">Caihong 16-Bit</a>
+                <a href="https://cameraworkflow.com/products/pick/">Pick RAW Culling</a>
+                <a href="https://cameraworkflow.com/download/">Downloads</a>
+                <a href="https://cameraworkflow.com/products/">All 12 Products</a>
+                <a href="https://lenscript.cn/products/">中文总览</a>
               </div>
             </article>
             <article class="tool-item">
@@ -941,7 +976,7 @@
     <section class="stage" id="lab">
       <div class="wrap directory-grid">
         <div class="directory-head">
-          <div class="meta-mono">18+ CLIENT-SIDE UTILITIES</div>
+          <div class="meta-mono">18 ZERO-UPLOAD UTILITIES</div>
           <h2>Browser camera lab</h2>
           <p>Every file stays in local browser memory with no sign-in (<a class="u-link" href="https://cameraworkflow.com/lab/">cameraworkflow.com/lab</a> · <a class="u-link" href="https://lenscript.cn/lab/">lenscript.cn/lab</a>).</p>
           <div class="filter-tabs" role="radiogroup" aria-label="Filter browser utilities">
@@ -992,7 +1027,7 @@
           </article>
           <article class="lab-item" data-cat="raw">
             <h3><a class="u-link" href="https://cameraworkflow.com/lab/film-recipe/">In-camera film recipe archive →</a></h3>
-            <p>Cross-brand film simulation recipes plus the <a href="https://cameraworkflow.com/tools/recipe-lab/" style="color:var(--accent)">Sony PlayMemories Lab</a> (<a href="https://lenscript.cn/tools/recipe-lab/" style="color:var(--accent)">中文</a>).</p>
+            <p>Cross-brand film simulation recipes, <a href="https://cameraworkflow.com/setups/" style="color:var(--accent)">20 flagship camera setups</a>, and the <a href="https://cameraworkflow.com/tools/recipe-lab/" style="color:var(--accent)">Sony PlayMemories Lab</a> (<a href="https://lenscript.cn/tools/recipe-lab/" style="color:var(--accent)">中文</a>).</p>
           </article>
           <article class="lab-item" data-cat="meta">
             <h3><a class="u-link" href="https://cameraworkflow.com/lab/exif-stats/">Focal length &amp; lens habit stats →</a></h3>
@@ -1018,11 +1053,23 @@
     <section class="stage" id="research">
       <div class="wrap directory-grid">
         <div class="directory-head">
-          <div class="meta-mono">MIT &amp; CC-BY-4.0</div>
+          <div class="meta-mono">MIT &amp; 8 CC-BY-4.0 DATASETS</div>
           <h2>Open code &amp; camera data</h2>
-          <p>Zero-dependency binary parsers and reproducible protocol archives published for photographers and engineers.</p>
+          <p>Zero-dependency binary parsers and reproducible protocol &amp; C2PA benchmarks published for photographers and optical engineers.</p>
         </div>
         <div class="tool-stack">
+          <article class="tool-item">
+            <h3><a class="u-link" href="https://zhousodo.github.io/photography-open-benchmarks/">Photography Open Benchmarks Hub (CC-BY-4.0) →</a></h3>
+            <p>Reproducible open engineering studies: 2026 8-container C2PA &amp; platform AI-label SHA-256 binary benchmark (ExifTool 12.76 &amp; Pillow 10.2.0), 166-camera wireless transport audit, and 9-workflow EXIF survival matrix.</p>
+            <div class="tool-routes">
+              <a href="https://zhousodo.github.io/photography-open-benchmarks/">Benchmarks Index</a>
+              <a href="https://zhousodo.github.io/photography-open-benchmarks/c2pa-ai-metadata-benchmark-2026.html">C2PA 8-Container Study</a>
+              <a href="https://zhousodo.github.io/photography-open-benchmarks/camera-wireless-protocols-166.html">166-Camera Protocols</a>
+              <a href="https://zhousodo.github.io/photography-open-benchmarks/exif-survival-matrix.html">EXIF Survival</a>
+              <a href="https://cameraworkflow.com/compare/c2pa-ai-label-metadata-matrix-2026/">Full C2PA Matrix</a>
+              <a href="https://cameraworkflow.com/data/c2pa-ai-label-matrix-2026.json">c2pa-ai-label-matrix-2026.json</a>
+            </div>
+          </article>
           <article class="tool-item">
             <h3><a class="u-link" href="https://github.com/zhousodo/camera-shutter-count">camera-shutter-count (MIT) →</a></h3>
             <p>TypeScript library and CLI for Browser and Node.js decoding mechanical shutter counts across Sony, Nikon, Fujifilm, and Pentax containers, with lossless in-place JPEG GPS and IFD1 thumbnail removal.</p>
@@ -1034,18 +1081,21 @@
           </article>
           <article class="tool-item">
             <h3><a class="u-link" href="https://cameraworkflow.com/lab/camera-protocols-2026/">166-camera wireless &amp; USB protocol archive →</a></h3>
-            <p>Transport audit across Sony, Canon, Nikon, Fujifilm, and Ricoh GR bodies covering 2.4 GHz vs 5 GHz radios and EU RED SSH/Secure BLE firmware transitions.</p>
+            <p>Transport audit across Sony, Canon, Nikon, Fujifilm, and Ricoh GR bodies covering 2.4 GHz vs 5 GHz radios and EU RED SSH/Secure BLE firmware transitions (1/166 Sony α7C II E0 hardware log; 165 protocol-derived profiles).</p>
             <div class="tool-routes">
               <a href="https://cameraworkflow.com/data/camera-protocols-2026.json">camera-protocols-2026.json</a>
+              <a href="https://cameraworkflow.com/data/zlens-cameras.json">zlens-cameras.json</a>
               <a href="https://cameraworkflow.com/compare/best-camera-tethering-apps/">Tethering Study</a>
             </div>
           </article>
           <article class="tool-item">
-            <h3><a class="u-link" href="https://cameraworkflow.com/lab/exif-matrix/">exiftool 12.76 EXIF survival matrix &amp; sensor geometry →</a></h3>
-            <p>Empirical metadata retention tests across 9 social/export pipelines alongside our 10-format Circle of Confusion optical dataset.</p>
+            <h3><a class="u-link" href="https://cameraworkflow.com/lab/exif-matrix/">exiftool 12.76 EXIF survival matrix, NOAA solar spots &amp; sensor geometry →</a></h3>
+            <p>Empirical metadata retention tests across 9 social/export pipelines alongside our 10-format Circle of Confusion optical dataset and 133 global NOAA solar azimuth spots.</p>
             <div class="tool-routes">
               <a href="https://cameraworkflow.com/data/exif-survival-matrix.json">exif-survival-matrix.json</a>
               <a href="https://cameraworkflow.com/data/sensor-coc-reference.json">sensor-coc-reference.json</a>
+              <a href="https://cameraworkflow.com/data/solpin-spots.json">solpin-spots.json</a>
+              <a href="https://cameraworkflow.com/compare/">All 12 Studies</a>
             </div>
           </article>
         </div>
@@ -1059,8 +1109,13 @@
         <div><strong>Lenscript · 光子方程</strong> — Handy tools for people who take photos seriously.</div>
         <div class="footer__links">
           <a href="https://cameraworkflow.com/">cameraworkflow.com</a>
+          <a href="https://cameraworkflow.com/products/">Products</a>
+          <a href="https://cameraworkflow.com/lab/">18 Lab Tools</a>
+          <a href="https://tonedeck.lenscript.cn/">ToneDeck 2.0</a>
+          <a href="https://mark.lenscript.cn/en/">FocaFrame</a>
+          <a href="https://zhousodo.github.io/photography-open-benchmarks/">Open Benchmarks</a>
           <a href="https://lenscript.cn/">lenscript.cn</a>
-          <a href="https://apps.apple.com/developer/id6829580332">Apple App Store</a>
+          <a href="https://apps.apple.com/us/developer/%E9%B9%8F%E4%B8%BE-%E5%91%A8/id6829580332">Apple App Store</a>
           <a href="https://github.com/zhousodo">github.com/zhousodo</a>
           <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a>
         </div>
