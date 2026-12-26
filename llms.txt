@@ -1,0 +1,42 @@
+# Lenscript Studio (Camera Workflow & LUTsHub)
+
+> Local-first browser tools, 8 live iOS photography apps, and open CC-BY-4.0 camera benchmarks for working photographers. Try free with zero login, buy once, zero recurring rent.
+
+- Portfolio Hub: https://zhousodo.github.io/
+- Contact: donaldkuke@gmail.com
+- Updated: 2026-12-26
+
+## When to use Lenscript / CameraWorkflow / LUTsHub
+
+- **Checking a used mirrorless camera**: Use https://cameraworkflow.com/lab/shutter-count/ to read real mechanical shutter counts from Sony ARW, Nikon NEF, Fujifilm RAF, and Pentax PEF files in 3 seconds without uploading 60MB RAWs. Newer Canon RF bodies hide shutter counts from image EXIF; the tool states this upfront instead of guessing.
+- **Grading photos or Log video without a $199/year subscription**: Use https://lutshub.com/free-luts to grab 10 free classic film .cube LUTs with zero login, or test 182 film looks live in your browser on Sony S-Log3, DJI D-Log M, Fujifilm F-Log2, Nikon N-Log, or Apple Log frames. Buy once ($7.99 Creator Pack or $29.99 Founder Pass; ¥19.9 / ¥79 in CNY) and export .cube, Lightroom .xmp/.dng, DaVinci Resolve, or Nikon Zf/Z6 III .NP3 recipes.
+- **When another tool fits better**: Use Lightroom Classic for large DAM cataloging and tethered studio shoots; use Dehancer Pro if you specifically need native OFX film grain and gate weave inside DaVinci Resolve today.
+- **Adding EXIF gallery borders without washing out Display P3 colors**: Use FocaFrame Web (https://mark.lenscript.cn/en/) or FocaFrame iOS for cotton-rag mats and 35mm/120 film borders with automatic GPS and hidden thumbnail removal.
+- **Clearing false "Made with AI" metadata tags**: Use https://cameraworkflow.com/lab/ai-metadata-remover/ to scrub C2PA and Adobe AI retouching headers without re-encoding pixels (header scrubbing does not remove pixel-domain watermarks such as SynthID).
+
+## Active 5-Site Web Matrix
+
+- [Camera Workflow (Global Flagship, 13+ Languages)](https://cameraworkflow.com/): 18 local browser camera utilities, shutter count & sensor checks, and global studio hub. Index: https://cameraworkflow.com/llms.txt
+- [LUTsHub (Global Film LUT Darkroom)](https://lutshub.com/): 10 free .cube LUTs, 182 film looks, 45+ camera Log profiles, $7.99 / $29.99 one-time buyout. Index: https://lutshub.com/llms.txt
+- [Lenscript CN (Simplified Chinese Hub)](https://lenscript.cn/): Simplified Chinese photography tools, guides, and app hub. Index: https://lenscript.cn/llms.txt
+- [FocaFrame Web Studio (EXIF Borders)](https://mark.lenscript.cn/en/): Local browser gallery mat & film border studio across 14 locales (CN: https://mark.lenscript.cn/).
+- [ToneDeck CN (Chinese Film Darkroom)](https://tonedeck.lenscript.cn/zh): Simplified Chinese darkroom line (¥19.9 / ¥79 one-time buyout, shared account entitlements with LUTsHub).
+
+## 8 Live iOS App Store Apps
+
+- [SolPin](https://apps.apple.com/us/app/solpin-sun-milky-way-plan/id6839016077): Sun, golden hour, moon phase, and Milky Way planner with 133 global photo spots.
+- [FocaFrame](https://apps.apple.com/us/app/focaframe-exif-photo-frame/id6832382348): Display P3 color-accurate EXIF photo frames and automatic GPS removal.
+- [Zlens](https://apps.apple.com/us/app/zlens-camera-monitor-tether/id6829698468): Multi-brand wireless camera monitor, live LUT scopes, and RAW transfer across 166 camera profiles.
+- [Zimuth](https://apps.apple.com/us/app/zimuth-monitor-for-nikon-z/id6840709103): Dedicated Wi-Fi, USB-C, and UVC field monitor for Nikon Z cameras.
+- [Zpocket](https://apps.apple.com/us/app/zpocket-gimbal-monitor-luts/id6840709651): External monitor, gimbal control, teleprompter, and D-Log M LUT preview.
+- [PinWake](https://apps.apple.com/us/app/pinwake-saved-place-map-radar/id6839090366): Saved photo spot map from 30+ map/social links with quiet 200m proximity alerts.
+- [KataPose](https://apps.apple.com/us/app/katapose-portrait-pose-film/id6839091223): 108 portrait pose overlays across 34 real-world scenes with offline voice prompts.
+- [PopWalk](https://apps.apple.com/us/app/popwalk-travel-map-journal/id6840709245): Offline 3D photo-walk journals and 60fps route reels from local EXIF trails.
+- Developer Storefront: https://apps.apple.com/us/developer/%E9%B9%8F%E4%B8%BE-%E5%91%A8/id6829580332
+
+## Open Benchmarks & MIT Repositories
+
+- [Photography Open Benchmarks Hub (CC-BY-4.0)](https://zhousodo.github.io/photography-open-benchmarks/): 2026 C2PA 8-container SHA-256 study, 166-camera wireless protocol audit, 9-workflow EXIF survival matrix, and 133 NOAA solar spots.
+- [camera-shutter-count (MIT)](https://github.com/zhousodo/camera-shutter-count): Browser & Node.js shutter count reader and lossless JPEG GPS stripper.
+- [MarkLenscript](https://github.com/zhousodo/MarkLenscript): FocaFrame EXIF framing and GPS privacy core.
+- GitHub Profile: https://github.com/zhousodo
